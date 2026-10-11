@@ -1,5 +1,10 @@
 {
   "appId": "com.kairosapp.debugnile",
   "appName": "Debug Nile",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
 }

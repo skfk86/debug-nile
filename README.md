@@ -21,8 +21,14 @@ gh run download -n app-debug-apk
 ## نسخة موقّعة للنشر (APK + AAB)
 أضف الأسرار الأربعة (KEYSTORE_BASE64 وKEYSTORE_PASSWORD وKEY_ALIAS وKEY_PASSWORD) ثم ادفع وسمًا:
 `git tag v1.0.0 && git push --tags` — ستجد الملفات الموقّعة في Releases وفي artifact باسم `app-release-signed`.
-خطوات إنشاء المفتاح والأسرار في مهارة capacitor-android-ci (references/signing-and-release.md).
 
 ## ملاحظات
 - معرّف التطبيق: `com.kairosapp.debugnile` (يتغيّر في `capacitor.config.json` قبل أول نشر فقط).
 - مجلد `android/` يُنشأ داخل CI تلقائيًا (`npx cap add android`).
+- أيقونات شريط الحالة: الإعداد `SystemBars.style = DARK` في `capacitor.config.json`. إن ظهرت الأيقونات غير مقروءة على جهازك غيّرها إلى `LIGHT`.
+
+## الإعلانات (بدون بانر)
+- **إعلان مكافئ:** زر «كشف الحل بمشاهدة إعلان قصير» يظهر بعد طلب التلميح. إن لم يتوفر إعلان (بدون إنترنت مثلًا) يُكشف الحل مجانًا حتى يبقى التطبيق قابلًا للاستخدام.
+- **إعلان بيني:** عند الضغط على «التحدي التالي»، بعد ٣ تحديات بلا إعلانات، ثم مرة كل ٣ تحديات وبفاصل لا يقل عن دقيقتين.
+- الإعدادات في `www/ads.config.js`. حاليًا إعلانات Google **التجريبية** (`useTestAds: true`)، وتتحول إلى الحقيقية تلقائيًا في بناء الوسوم `v*` فقط.
+- **قبل النشر:** ضع معرّف تطبيق AdMob (فيه `~`) في `scripts/patch_android.sh`، ومعرّفَي وحدتَي interstitial وrewarded (فيهما `/`) في `www/ads.config.js`. لا تضغط على الإعلانات الحقيقية من جهازك.
