@@ -3,705 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
-<meta name="theme-color" content="#0C1A24">
+<meta name="theme-color" content="#070D14">
 <title>Debug Nile</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0C1A24;--s1:#132736;--s2:#1A3446;--line:#254357;--tx:#E8F1F2;--mut:#8FA9B5;--gold:#F0B341;--ok:#46C79A;--bad:#FF6B5E;--river:#3C8DAD;--fs:14px;
---top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--bot:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{height:100%;background:var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#app{height:100dvh;display:flex;flex-direction:column;padding-top:var(--top)}
-header{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:60px}
-.ib{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:var(--tx)}
-.ib:active{background:var(--s2)}
-header h1{font-size:20px;font-weight:800;flex:1}
-header h1 span{color:var(--gold)}
-#view{flex:1;overflow-y:auto;padding:4px 16px 24px;-webkit-overflow-scrolling:touch}
-nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--bot))}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:14px;color:var(--mut);font-size:12px;font-weight:500;min-height:56px}
-nav button.on{color:var(--gold);background:var(--s2)}
-h2{font-size:18px;font-weight:800;margin:22px 0 10px}
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;background:linear-gradient(160deg,#1B4560,#112B3C);border:1px solid var(--line)}
-.hero .rank{font-size:13px;color:var(--mut)}
-.hero .lvl{font-size:30px;font-weight:800;margin:2px 0 14px}
-.river{height:34px;border-radius:12px;background:#0C1A2488;position:relative;overflow:hidden}
-.river i{position:absolute;inset:0 auto 0 0;width:0;background:var(--river);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.river svg{position:absolute;inset:-2px 0 0 0;width:200%;height:100%;stroke:none;fill:#0C1A24;opacity:.0}
-.hero .row{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mut)}
-.chips{display:flex;gap:10px;margin-top:14px}
-.chip{flex:1;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
-.chip b{display:block;font-size:22px;font-weight:800}
-.chip small{color:var(--mut);font-size:12px}
-.card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;min-height:68px}
-.card:active{background:var(--s2);transform:scale(.99)}
-.card .t{flex:1}
-.card .t b{display:block;font-size:16px}
-.card .t small{color:var(--mut);font-size:13px}
-.dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--s2);color:var(--gold);font-weight:800}
-.dot.done{background:#1D4A41;color:var(--ok)}
-.diff{display:flex;gap:3px}.diff i{width:7px;height:7px;border-radius:50%;background:var(--line)}.diff i.f{background:var(--gold)}
-.daily{background:linear-gradient(120deg,var(--gold),#E0922C);color:#1A1204;border:0}
-.daily .t small{color:#4A3207}.daily .dot{background:#1A120422;color:#1A1204}
-.bars{display:flex;align-items:flex-end;gap:8px;height:150px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px 14px 10px}
-.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--mut)}
-.bars span{width:100%;max-width:26px;border-radius:8px 8px 4px 4px;background:var(--river);min-height:4px}
-.bars div.today span{background:var(--gold)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid2 .chip{text-align:start;padding:16px}
-.ach{display:flex;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
-.ach .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--s2);color:var(--mut);flex:none}
-.ach.on .ic{background:var(--gold);color:#1A1204}
-.ach .t{flex:1}.ach b{font-size:16px}.ach small{display:block;color:var(--mut);font-size:13px;margin:2px 0 8px}
-.bar{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-.set{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;min-height:64px;width:100%;text-align:start}
-.set .t{flex:1}.set b{font-size:16px;display:block}.set small{color:var(--mut);font-size:13px}
-.sw{width:52px;height:30px;border-radius:15px;background:var(--s2);position:relative;flex:none;transition:.2s}
-.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--mut);transition:.2s}
-.sw.on{background:var(--ok)}.sw.on::after{inset-inline-start:25px;background:#fff}
-.stp{display:flex;align-items:center;gap:6px}.stp button{width:44px;height:44px;border-radius:12px;background:var(--s2);font-size:20px;font-weight:800}
-.danger{color:var(--bad)}
-/* challenge */
-#ch{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--top);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:20}
-#ch.open{transform:none}
-#ch .body{flex:1;overflow-y:auto;padding:0 16px 16px}
-.task{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;line-height:1.7;font-size:15px}
-.ed{position:relative;height:300px;margin-top:12px;background:#08131B;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ed:focus-within{border-color:var(--river)}
-.ed pre,.ed .code{position:absolute;inset:0;margin:0;padding:14px;border:0;font:var(--fs)/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;direction:ltr;text-align:left;white-space:pre;overflow-wrap:normal;tab-size:2;-moz-tab-size:2;-webkit-text-size-adjust:100%}
-.ed pre{color:#CFE6EA;overflow:hidden;pointer-events:none}
-.ed .code{width:100%;height:100%;resize:none;outline:0;overflow:auto;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--gold);-webkit-user-select:text;user-select:text}
-.ed .code::selection{background:#3C8DAD88}
-#hl .c{color:#6C8795}#hl .s{color:#46C79A}#hl .n{color:#F0B341}#hl .k{color:#78B8D6}#hl .f{color:#C9A7FF}#hl .r{color:#FF9D7A}#hl .p,#hl .o{color:#8FA9B5}
-.res{margin-top:12px}
-.res div{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;margin-bottom:6px;font-size:14px;direction:ltr;font-family:ui-monospace,Menlo,monospace}
-.res .p{background:#1D4A4188;color:var(--ok)}.res .f{background:#5A262288;color:#FFB4AC}
-.hint{margin-top:12px;padding:12px 14px;border-radius:14px;background:#F0B34118;border:1px solid #F0B34155;color:#F7D58F;font-size:14px;line-height:1.6}
-.bar2{display:flex;gap:10px;padding:12px 16px calc(12px + var(--bot));border-top:1px solid var(--line);background:var(--s1)}
-.btn{flex:1;min-height:52px;border-radius:16px;font-weight:800;font-size:16px;background:var(--s2)}
-.btn.main{background:var(--gold);color:#1A1204}
-.btn:active{transform:scale(.98)}
-/* drawer */
-#scrim{position:fixed;inset:0;background:#000A;opacity:0;pointer-events:none;transition:.25s;z-index:30}
-#scrim.on{opacity:1;pointer-events:auto}
-#dr{position:fixed;top:0;bottom:0;right:0;width:min(82vw,330px);background:var(--s1);border-inline-start:1px solid var(--line);transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:31;display:flex;flex-direction:column;padding:calc(20px + var(--top)) 16px calc(16px + var(--bot));overflow-y:auto}
-#dr.on{transform:none}
-#dr .brand{font-size:24px;font-weight:800;margin-bottom:4px}#dr .brand span{color:var(--gold)}
-#dr .sub{color:var(--mut);font-size:14px;margin-bottom:18px}
-.dbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 12px;border-radius:14px;font-size:16px;font-weight:500;text-align:start}
-.dbtn:active{background:var(--s2)}
-.app{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--s2);margin-bottom:8px;width:100%;text-align:start}
-.app .dot{background:var(--bg)}
-.app small{color:var(--mut);display:block;font-size:12px}
-.sheet{position:fixed;inset-inline:0;bottom:0;max-height:80dvh;overflow-y:auto;background:var(--s1);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:22px 20px calc(22px + var(--bot));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:40}
-.sheet.on{transform:none}
-.sheet h3{font-size:20px;margin-bottom:10px}.sheet p{color:var(--mut);line-height:1.8;font-size:15px;margin-bottom:10px}
-#toast{position:fixed;top:calc(14px + var(--top));inset-inline:16px;margin:auto;max-width:420px;background:var(--gold);color:#1A1204;border-radius:16px;padding:14px 16px;font-weight:700;transform:translateY(-140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:60;text-align:center}
-#toast.on{transform:none}
-.fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
-.fl button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:var(--s1);border:1px solid var(--line);font-size:14px}
-.fl .on{background:var(--gold);color:#1A1204;border-color:var(--gold);font-weight:700}
-.kb{background:var(--s2);border-radius:14px;padding:12px;margin-bottom:8px}
-.kb b{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold);margin-bottom:4px}
-.kb span{color:var(--mut);font-size:14px;line-height:1.7}
-.st{display:flex;gap:10px;margin-bottom:10px;font-size:15px;line-height:1.7}
-.st i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1A1204;display:grid;place-items:center;font-weight:800;flex:none;font-size:13px;margin-top:2px}
-#tr{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--top);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:15}
-#tr.open{transform:none}
-#tr .body{flex:1;overflow-y:auto;padding:0 16px calc(24px + var(--bot))}
-.task code,.opt code,.hint code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:#0C1A24;padding:1px 6px;border-radius:6px;font-size:.92em}
-.tag{display:inline-block;direction:ltr;background:#3C8DAD33;color:#9AD3EA;border-radius:8px;padding:0 8px;margin-inline-end:8px;font-size:13px;font-weight:700}
-.mc{margin-top:12px;direction:ltr;background:#08131B;border:1px solid var(--line);border-radius:16px;padding:12px 0;overflow-x:auto;font:var(--fs)/1.7 ui-monospace,Menlo,Consolas,monospace}
-.ln{display:flex;white-space:pre;padding-right:14px;min-width:max-content}
-.ln i{flex:none;width:36px;text-align:right;padding-right:12px;color:#4C6A7A;font-style:normal;-webkit-user-select:none;user-select:none}
-.ln span{color:#CFE6EA}
-.mc .c{color:#6C8795}.mc .s{color:#46C79A}.mc .n{color:#F0B341}.mc .k{color:#78B8D6}.mc .f{color:#C9A7FF}.mc .p,.mc .o{color:#8FA9B5}
-.opts{margin-top:12px;display:grid;gap:10px}
-.opt{display:block;width:100%;text-align:start;min-height:56px;padding:12px 14px;border-radius:16px;background:var(--s1);border:1.5px solid var(--line);font-size:15px;line-height:1.7}
-.opt:active{background:var(--s2)}
-.opt.sel{border-color:var(--gold);background:var(--s2)}
-.opt.good{border-color:var(--ok);background:#1D4A41}
-.opt.bad{border-color:var(--bad);background:#5A2622}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2EC4B6"/><stop offset="1" stop-color="#F4B740"/></linearGradient></defs></svg>
 <div id="app">
-  <header>
+  <header class="hdr">
     <button class="ib" id="menu" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-    <h1>Debug <span>Nile</span></h1>
-    <button class="ib" id="hdrStreak" aria-label="الأيام المتتالية" style="display:flex;align-items:center;width:auto;padding:0 12px;gap:6px;color:var(--gold);font-weight:800"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg><span id="sn">0</span></button>
+    <div class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><span>Debug <b>Nile</b></span></div>
+    <button class="pill pro" id="proPill" hidden>PRO</button>
+    <button class="pill streak" id="hdrStreak" aria-label="الأيام المتتالية"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg><span id="sn">0</span></button>
   </header>
   <main id="view"></main>
   <nav id="nav"></nav>
 </div>
 
-<section id="tr">
-  <header>
-    <button class="ib" id="trBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <h1 id="trT">المسارات</h1>
-  </header>
-  <div class="body" id="trB"></div>
+<!-- generic full-screen layer: tracks, lessons list, tool screens -->
+<section class="layer" id="tool">
+  <header class="hdr"><button class="ib" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h1 id="toolT"></h1><span id="toolX"></span></header>
+  <div class="body" id="toolB"></div>
 </section>
 
-<section id="ch">
-  <header>
-    <button class="ib" id="chBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <h1 id="chT" style="font-size:18px"></h1>
+<section class="layer" id="ls">
+  <header class="hdr"><button class="ib" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><h1 id="lsT"></h1></header>
+  <div class="body" id="lsB"></div>
+  <div class="bar2"><button class="btn main" id="lsDone">أنهيت الدرس</button></div>
+</section>
+
+<section class="layer" id="ex">
+  <header class="hdr"><button class="ib" data-back aria-label="خروج"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 id="exT"></h1><span class="timer" id="exTimer"></span></header>
+  <div class="prog"><i id="exProg"></i></div>
+  <div class="body" id="exB"></div>
+  <div class="bar2" id="exBar"><button class="btn main" id="exNext">التالي</button></div>
+</section>
+
+<section class="layer" id="ch">
+  <header class="hdr">
+    <button class="ib" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <h1 id="chT"></h1>
     <div class="diff" id="chD"></div>
   </header>
   <div class="body">
     <div class="task" id="chTask"></div>
-    <div class="ed" id="edw"><pre id="hl" aria-hidden="true"></pre><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر الشيفرة"></textarea></div>
-    <div class="mc" id="mc" style="display:none"></div>
+    <div class="ed" id="edBox">
+      <div class="bar0"><i></i><i></i><i></i><span id="edName">main.js</span><button id="resetCode">↺ إعادة</button></div>
+      <div class="edw"><div class="gut" id="gut"></div><pre class="hl" id="hl" aria-hidden="true"></pre><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر الشيفرة"></textarea></div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="mc hl" id="mc" style="display:none"></div>
     <div class="opts" id="opts"></div>
     <div id="hint"></div>
     <div class="res" id="res"></div>
   </div>
   <div class="bar2">
     <button class="btn" id="hintBtn">تلميح</button>
-    <button class="btn main" id="runBtn">تحقق من الإصلاح</button>
+    <button class="btn main" id="runBtn">تشغيل الاختبارات</button>
   </div>
 </section>
 
 <div id="scrim"></div>
 <aside id="dr"></aside>
-<div class="sheet" id="sheet"></div>
-<div id="toast"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx"></canvas>
 
 <script src="ads.config.js"></script>
 <script src="ads.js"></script>
-<script>
-/* ===== Data ===== */
-const L=a=>a.join("\n");
-const CH=[
-{id:"sum",fn:"sum",d:1,xp:20,title:"مجموع الأرقام",desc:"الدالة <b>sum</b> يجب أن تُرجع مجموع عناصر المصفوفة، لكنها ترجع <code>NaN</code>. اعثر على الخطأ وأصلحه.",
- code:L(["function sum(arr) {","  let total = 0;","  for (let i = 0; i <= arr.length; i++) {","    total += arr[i];","  }","  return total;","}"]),
- hint:"تحقق من شرط الحلقة: ما هو آخر فهرس صحيح في المصفوفة؟",tests:[[[[1,2,3]],6],[[[]],0],[[[10,-4]],6]]},
-{id:"even",fn:"isEven",d:1,xp:20,title:"زوجي أم فردي",desc:"الدالة <b>isEven</b> يجب أن ترجع <code>true</code> للأعداد الزوجية فقط، لكن نتائجها معكوسة.",
- code:L(["function isEven(n) {","  return n % 2 === 1;","}"]),
- hint:"ما باقي قسمة العدد الزوجي على 2؟",tests:[[[4],true],[[7],false],[[0],true]]},
-{id:"rev",fn:"reverse",d:1,xp:25,title:"عكس النص",desc:"الدالة <b>reverse</b> يجب أن ترجع النص معكوسًا، لكنها ترجع شيئًا آخر.",
- code:L(["function reverse(s) {","  return s.split('').reverse();","}"]),
- hint:"الناتج الآن مصفوفة. كيف نحوّلها إلى نص؟",tests:[[["nile"],"elin"],[["a"],"a"],[[""],""]]},
-{id:"max",fn:"maxOf",d:2,xp:35,title:"أكبر رقم",desc:"الدالة <b>maxOf</b> ترجع أكبر عنصر، لكنها تخطئ مع الأرقام السالبة.",
- code:L(["function maxOf(arr) {","  let m = 0;","  for (const x of arr) {","    if (x > m) m = x;","  }","  return m;","}"]),
- hint:"من أين يجب أن تبدأ المقارنة إذا كانت كل الأرقام أقل من صفر؟",tests:[[[[3,9,2]],9],[[[-5,-2,-9]],-2],[[[-1]],-1]]},
-{id:"vow",fn:"countVowels",d:2,xp:40,title:"عدّاد الحروف المتحركة",desc:"الدالة <b>countVowels</b> يجب أن تعدّ كل حروف aeiou في النص، لكنها لا تعدّ إلا واحدًا.",
- code:L(["function countVowels(s) {","  const m = s.match(/[aeiou]/);","  return m ? m.length : 0;","}"]),
- hint:"التعبير النمطي يتوقف عند أول تطابق. أي علامة تجعله يبحث في النص كله؟",tests:[[["banana"],3],[["xyz"],0],[["audio"],4]]},
-{id:"fact",fn:"factorial",d:3,xp:60,title:"المضروب",desc:"الدالة <b>factorial</b> تنهار مع الصفر برسالة تجاوز المكدس. أصلحها دون كسر باقي الحالات.",
- code:L(["function factorial(n) {","  if (n === 1) return 1;","  return n * factorial(n - 1);","}"]),
- hint:"ما قيمة المضروب للصفر؟ وما الحالة التي توقف الاستدعاء الذاتي؟",tests:[[[0],1],[[1],1],[[5],120]]},
-{id:"last",fn:"getLast",d:1,xp:20,title:"آخر عنصر",desc:"الدالة <b>getLast</b> يجب أن ترجع آخر عنصر في المصفوفة، لكنها ترجع <code>undefined</code>.",
- code:L(["function getLast(arr) {","  return arr[arr.length];","}"]),
- hint:"من أي رقم تبدأ فهارس المصفوفة؟",tests:[[[[1,2,3]],3],[[["a"]],"a"],[[[7,8]],8]]},
-{id:"same",fn:"isSame",d:1,xp:20,title:"مقارنة صارمة",desc:"الدالة <b>isSame</b> يجب أن ترجع <code>true</code> فقط إذا تساوت القيمتان في القيمة والنوع. حاليًا <code>isSame(5, '5')</code> ترجع true.",
- code:L(["function isSame(a, b) {","  return a == b;","}"]),
- hint:"هناك معامل مقارنة لا يحوّل الأنواع.",tests:[[[5,"5"],false],[[0,false],false],[[3,3],true],[["a","a"],true]]},
-{id:"fizz",fn:"fizzBuzz",d:1,xp:25,title:"فيزبَز",desc:"الدالة <b>fizzBuzz</b> ترجع <code>Fizz</code> لمضاعفات 3، و<code>Buzz</code> لمضاعفات 5، و<code>FizzBuzz</code> لمضاعفات الاثنين معًا، وإلا الرقم نصًا. العدد 15 يعطي نتيجة خاطئة.",
- code:L(["function fizzBuzz(n) {","  if (n % 3 === 0) return 'Fizz';","  if (n % 5 === 0) return 'Buzz';","  if (n % 15 === 0) return 'FizzBuzz';","  return String(n);","}"]),
- hint:"عدد مثل 15 يطابق أول شرط ولا يصل للشرط الأخير. أعد ترتيب الشروط.",tests:[[[15],"FizzBuzz"],[[9],"Fizz"],[[10],"Buzz"],[[7],"7"],[[30],"FizzBuzz"]]},
-{id:"avg",fn:"average",d:1,xp:25,title:"المتوسط الحسابي",desc:"الدالة <b>average</b> ترجع متوسط الأرقام، لكنها تعطي <code>NaN</code> مع المصفوفة الفارغة. المطلوب أن ترجع 0 في هذه الحالة.",
- code:L(["function average(arr) {","  let sum = 0;","  for (const x of arr) sum += x;","  return sum / arr.length;","}"]),
- hint:"ماذا ينتج عن 0 ÷ 0؟ تعامل مع الحالة قبل القسمة.",tests:[[[[1,2,3,4]],2.5],[[[]],0],[[[5]],5]]},
-{id:"uniq",fn:"unique",d:2,xp:35,title:"إزالة التكرار",desc:"الدالة <b>unique</b> يجب أن ترجع المصفوفة بدون عناصر مكررة مع الحفاظ على الترتيب، لكنها ترجع المكرر فقط.",
- code:L(["function unique(arr) {","  return arr.filter((x, i) => arr.indexOf(x) !== i);","}"]),
- hint:"indexOf ترجع موضع أول ظهور. متى يكون العنصر في أول ظهور له؟",tests:[[[[1,2,2,3,1]],[1,2,3]],[[["a","a"]],["a"]],[[[]],[]]]},
-{id:"sortn",fn:"sortNumbers",d:2,xp:35,title:"ترتيب الأرقام",desc:"الدالة <b>sortNumbers</b> يجب أن ترتب الأرقام تصاعديًا، لكن <code>[10, 9, 1]</code> تعطي ترتيبًا غريبًا.",
- code:L(["function sortNumbers(arr) {","  return arr.sort();","}"]),
- hint:"الترتيب الافتراضي يعامل الأرقام كنصوص. مرّر دالة مقارنة.",tests:[[[[10,9,1]],[1,9,10]],[[[5,25,100,1]],[1,5,25,100]],[[[3,-2,0]],[-2,0,3]]]},
-{id:"pal",fn:"isPalindrome",d:2,xp:40,title:"الجملة المتناظرة",desc:"الدالة <b>isPalindrome</b> يجب أن تتجاهل المسافات وحالة الأحرف عند الفحص. جملة مثل <code>A man a plan a canal Panama</code> يجب أن تُعتبر متناظرة.",
- code:L(["function isPalindrome(s) {","  const t = s.toLowerCase();","  return t === t.split('').reverse().join('');","}"]),
- hint:"المسافات تُحسب حروفًا الآن. احذف كل ما ليس حرفًا أو رقمًا قبل المقارنة.",tests:[[["Level"],true],[["A man a plan a canal Panama"],true],[["nile"],false]]},
-{id:"wc",fn:"wordCount",d:2,xp:40,title:"عدّاد الكلمات",desc:"الدالة <b>wordCount</b> ترجع كائنًا فيه عدد تكرار كل كلمة، لكن القيم كلها <code>NaN</code>.",
- code:L(["function wordCount(text) {","  const counts = {};","  for (const w of text.split(' ')) {","    counts[w] = counts[w] + 1;","  }","  return counts;","}"]),
- hint:"ما قيمة counts[w] عند أول ظهور للكلمة؟",tests:[[["a b a"],{a:2,b:1}],[["x"],{x:1}],[["nile nile nile"],{nile:3}]]},
-{id:"money",fn:"addPrices",d:2,xp:40,title:"جمع الأسعار",desc:"الدالة <b>addPrices</b> يجب أن ترجع مجموع سعرين بدقة. حاليًا <code>addPrices(0.1, 0.2)</code> ترجع <code>0.30000000000000004</code>.",
- code:L(["function addPrices(a, b) {","  return a + b;","}"]),
- hint:"الأعداد العشرية تقريبية. قرّب الناتج لأقرب جزء من مئة.",tests:[[[0.1,0.2],0.3],[[1.15,2.2],3.35],[[10,5],15]]},
-{id:"num",fn:"toNumber",d:2,xp:40,title:"تحويل النص لرقم",desc:"الدالة <b>toNumber</b> تحوّل نصًا إلى رقم، وترجع <code>null</code> إذا كان النص فارغًا أو ليس رقمًا. لكنها ترجع null للنص <code>'0'</code> أيضًا.",
- code:L(["function toNumber(s) {","  return Number(s) || null;","}"]),
- hint:"العامل || يعتبر 0 قيمة خاطئة. افحص النص الفارغ وNaN صراحةً.",tests:[[["42"],42],[["0"],0],[[""],null],[["abc"],null],[["3.5"],3.5]]},
-{id:"clos",fn:"makeGetters",d:3,xp:55,title:"فخ المتغيرات",desc:"الدالة <b>makeGetters(n)</b> ترجع n دالة، وكل دالة رقم <code>i</code> ترجع رقمها (0 ثم 1 ثم 2). لكن كل الدوال ترجع نفس القيمة.",
- code:L(["function makeGetters(n) {","  const fns = [];","  for (var i = 0; i < n; i++) {","    fns.push(() => i);","  }","  return fns;","}"]),
- hint:"المتغير المعرّف بـ var مشترك بين كل دورات الحلقة. ما البديل الذي ينشئ نسخة لكل دورة؟",
- chk:f=>[{call:"makeGetters(3).map(g => g())",got:f(3).map(g=>g()),exp:[0,1,2]},{call:"makeGetters(1).map(g => g())",got:f(1).map(g=>g()),exp:[0]}]},
-{id:"esc",fn:"escapeHtml",d:3,xp:60,title:"تهريب HTML",desc:"الدالة <b>escapeHtml</b> تحمي من حقن الشيفرة بتحويل الرموز الخاصة. النتيجة تخرج مشوهة مع النص الذي يحتوي <code>&amp;</code>.",
- code:L(["function escapeHtml(s) {","  return s","    .replace(/</g, '&lt;')","    .replace(/>/g, '&gt;')","    .replace(/&/g, '&amp;');","}"]),
- hint:"كل استبدال يعمل على ناتج الذي قبله. ماذا يحدث للرموز التي أضفتها للتو؟",tests:[[["<b>"],"&lt;b&gt;"],[["a & b"],"a &amp; b"],[["&lt;"],"&amp;lt;"]]},
-{id:"imm",fn:"addItem",d:3,xp:60,title:"لا تعدّل المدخلات",desc:"الدالة <b>addItem</b> يجب أن ترجع قائمة جديدة فيها العنصر الإضافي <u>دون تغيير القائمة الأصلية</u>. حاليًا تعدّل الأصل.",
- code:L(["function addItem(list, item) {","  list.push(item);","  return list;","}"]),
- hint:"push يغيّر المصفوفة نفسها. أنشئ مصفوفة جديدة تحتوي العناصر القديمة والجديد.",
- chk:f=>{const a=[1,2];const r=f(a,3);return[{call:"addItem([1, 2], 3)",got:r,exp:[1,2,3]},{call:"القائمة الأصلية بعد الاستدعاء",got:a,exp:[1,2]}]}},
-
-{id:"cap",fn:"capitalize",d:1,xp:20,title:"الحرف الأول كبيرًا",desc:"الدالة <b>capitalize</b> يجب أن تحوّل أول حرف إلى كبير وتُبقي باقي النص كما هو، لكنها ترجع الحرف الأول فقط.",
- code:L(["function capitalize(s) {","  return s[0].toUpperCase();","}"]),
- hint:"أضف باقي النص بعد الحرف الأول. وفكّر في النص الفارغ.",tests:[[["nile"],"Nile"],[["a"],"A"],[[""],""]]},
-{id:"clamp",fn:"clamp",d:1,xp:20,title:"حصر القيمة",desc:"الدالة <b>clamp(n, min, max)</b> ترجع n بشرط ألا تقل عن min ولا تزيد على max، لكن نتيجتها خاطئة دائمًا.",
- code:L(["function clamp(n, min, max) {","  return Math.max(max, Math.min(min, n));","}"]),
- hint:"جرّب القيم على الورق. أي دالة يجب أن تُطبَّق على n أولًا؟",tests:[[[5,0,10],5],[[-3,0,10],0],[[15,0,10],10]]},
-{id:"dig",fn:"sumDigits",d:1,xp:25,title:"مجموع الخانات",desc:"الدالة <b>sumDigits</b> ترجع مجموع أرقام العدد، فالعدد 123 يعطي 6. لكنها ترجع نصًا غريبًا.",
- code:L(["function sumDigits(n) {","  let total = 0;","  for (const ch of String(n)) {","    total += ch;","  }","  return total;","}"]),
- hint:"المتغير ch نص وليس رقمًا. ماذا يفعل + مع النصوص؟",tests:[[[123],6],[[0],0],[[9045],18]]},
-{id:"range",fn:"range",d:1,xp:25,title:"نطاق الأرقام",desc:"الدالة <b>range(start, end)</b> ترجع الأرقام من start إلى end <u>بما فيها end</u>. حاليًا تنقص آخر رقم.",
- code:L(["function range(start, end) {","  const out = [];","  for (let i = start; i < end; i++) out.push(i);","  return out;","}"]),
- hint:"شرط الحلقة يستثني الحد الأعلى.",tests:[[[1,4],[1,2,3,4]],[[3,3],[3]],[[5,4],[]]]},
-{id:"leap",fn:"isLeapYear",d:2,xp:40,title:"السنة الكبيسة",desc:"الدالة <b>isLeapYear</b> يجب أن ترجع <code>true</code> للسنة الكبيسة. السنة 1900 تظهر كبيسة خطأً.",
- code:L(["function isLeapYear(y) {","  return y % 4 === 0;","}"]),
- hint:"السنوات المئوية مثل 1900 ليست كبيسة، إلا إذا قبلت القسمة على 400.",tests:[[[2024],true],[[1900],false],[[2000],true],[[2023],false]]},
-{id:"city",fn:"getCity",d:2,xp:40,title:"قراءة آمنة",desc:"الدالة <b>getCity</b> ترجع مدينة المستخدم، أو <code>'Unknown'</code> إذا لم يكن لديه عنوان. حاليًا تنهار مع مستخدم بلا عنوان.",
- code:L(["function getCity(user) {","  return user.address.city;","}"]),
- hint:"قراءة خاصية من undefined تسبب خطأ. ابحث عن ?. و ??.",tests:[[[{address:{city:"Khartoum"}}],"Khartoum"],[[{}],"Unknown"],[[{address:{}}],"Unknown"]]},
-{id:"chunk",fn:"chunk",d:2,xp:40,title:"تقسيم المصفوفة",desc:"الدالة <b>chunk(arr, size)</b> تقسم المصفوفة إلى مجموعات حجم كل منها size. حاليًا تتداخل المجموعات.",
- code:L(["function chunk(arr, size) {","  const out = [];","  for (let i = 0; i < arr.length; i++) {","    out.push(arr.slice(i, i + size));","  }","  return out;","}"]),
- hint:"بكم يجب أن يتقدم المؤشر بعد كل مجموعة؟",tests:[[[[1,2,3,4,5],2],[[1,2],[3,4],[5]]],[[[1,2,3],3],[[1,2,3]]],[[[],2],[]]]},
-{id:"rm",fn:"removeItem",d:2,xp:40,title:"حذف عنصر",desc:"الدالة <b>removeItem(list, x)</b> ترجع نسخة من القائمة بدون x. إذا لم يكن x موجودًا تبقى القائمة كما هي، لكنها تحذف آخر عنصر.",
- code:L(["function removeItem(list, x) {","  const copy = [...list];","  copy.splice(copy.indexOf(x), 1);","  return copy;","}"]),
- hint:"ماذا ترجع indexOf عندما لا تجد العنصر؟ وماذا تفعل splice بهذه القيمة؟",tests:[[[[1,2,3],2],[1,3]],[[[1,2,3],9],[1,2,3]],[[["a","b"],"a"],["b"]]]},
-{id:"price",fn:"formatPrice",d:2,xp:40,title:"عرض السعر",desc:"الدالة <b>formatPrice</b> ترجع السعر <u>نصًا</u> بخانتين عشريتين دائمًا، مثل <code>'5.00'</code>. حاليًا ترجع رقمًا.",
- code:L(["function formatPrice(n) {","  return Math.round(n * 100) / 100;","}"]),
- hint:"الأرقام لا تحتفظ بالأصفار اليمنى. هناك دالة تنسّق الرقم كنص بعدد خانات ثابت.",tests:[[[5],"5.00"],[[2.5],"2.50"],[[1234.567],"1234.57"]]},
-{id:"mail",fn:"isValidEmail",d:2,xp:45,title:"فحص البريد",desc:"الدالة <b>isValidEmail</b> تقبل نصوصًا كثيرة خاطئة، مثل <code>abc@</code>. اجعلها تتطلب اسمًا قبل @ ونطاقًا فيه نقطة بعده، بدون مسافات.",
- code:L(["function isValidEmail(s) {","  return s.includes('@');","}"]),
- hint:"استخدم تعبيرًا نمطيًا يتحقق من ثلاثة أجزاء: ما قبل @، ثم نطاق، ثم نقطة وامتداد.",tests:[[["a@b.com"],true],[["abc"],false],[["a@b"],false],[["@b.com"],false],[["a b@c.com"],false]]},
-{id:"days",fn:"daysBetween",d:2,xp:45,title:"الأيام بين تاريخين",desc:"الدالة <b>daysBetween(a, b)</b> ترجع عدد الأيام بين تاريخين نصيين مثل <code>2024-01-01</code>. حاليًا ترجع رقمًا ضخمًا.",
- code:L(["function daysBetween(a, b) {","  return Math.abs(new Date(b) - new Date(a));","}"]),
- hint:"طرح التواريخ يعطي مللي ثانية. كم مللي ثانية في اليوم الواحد؟",tests:[[["2024-01-01","2024-01-11"],10],[["2024-03-01","2024-02-28"],2],[["2024-05-05","2024-05-05"],0]]},
-{id:"flat",fn:"flatten",d:3,xp:55,title:"تسطيح عميق",desc:"الدالة <b>flatten</b> يجب أن تسطّح المصفوفات المتداخلة بكل مستوياتها. حاليًا تسطّح مستوى واحدًا فقط.",
- code:L(["function flatten(arr) {","  return arr.flat();","}"]),
- hint:"راجع معامل الدالة flat. ما قيمته الافتراضية؟",tests:[[[[1,[2,[3,[4]]]]],[1,2,3,4]],[[[]],[]],[[[[1],[2]]],[1,2]]]},
-{id:"clone",fn:"deepClone",d:3,xp:60,title:"نسخة حقيقية",desc:"الدالة <b>deepClone</b> يجب أن ترجع نسخة مستقلة تمامًا من الكائن. حاليًا تعديل الكائنات الداخلية في النسخة يغيّر الأصل.",
- code:L(["function deepClone(obj) {","  return { ...obj };","}"]),
- hint:"الانتشار ينسخ المستوى الأول فقط. ابحث عن طريقة للنسخ العميق.",
- chk:f=>{const a={x:{y:1}};const b=f(a);b.x.y=2;return[{call:"تعديل b.x.y لا يغيّر الأصل a.x.y",got:a.x.y,exp:1},{call:"النسخة تحمل نفس القيم",got:f({n:1,x:{y:5}}),exp:{n:1,x:{y:5}}}]}},
-{id:"cnt",fn:"makeCounter",d:3,xp:60,title:"عدّاد يتذكر",desc:"الدالة <b>makeCounter</b> ترجع دالة عدّاد: أول نداء يعطي 1 ثم 2 ثم 3. لكنها تعطي 1 دائمًا.",
- code:L(["function makeCounter() {","  return function () {","    let count = 0;","    count++;","    return count;","  };","}"]),
- hint:"أين يجب أن يُعرَّف المتغير ليبقى محفوظًا بين النداءات؟",
- chk:f=>{const c=f();return[{call:"ثلاث نداءات متتالية للعدّاد",got:[c(),c(),c()],exp:[1,2,3]}]}},
-
-{id:"cpos",fn:"countPositives",d:1,xp:25,title:"ثابت لا يتغير",desc:"الدالة <b>countPositives</b> تعدّ الأرقام الموجبة. عند تشغيلها ظهرت الرسالة:<br><code>TypeError: Assignment to constant variable.</code>",
- code:L(["function countPositives(arr) {","  const count = 0;","  for (const x of arr) {","    if (x > 0) count++;","  }","  return count;","}"]),
- hint:"الرسالة تقول إنك تغيّر متغيرًا معرَّفًا بـ const. ما البديل؟",tests:[[[[1,-2,3]],2],[[[]],0],[[[-1,-5]],0]]},
-{id:"dbl",fn:"doubleValues",d:2,xp:40,title:"ليست دالة",desc:"الدالة <b>doubleValues</b> تقبل رقمًا واحدًا أو مصفوفة وترجع القيم مضاعفة دائمًا في مصفوفة. مع الرقم ظهرت الرسالة:<br><code>TypeError: input.map is not a function</code>",
- code:L(["function doubleValues(input) {","  return input.map(x => x * 2);","}"]),
- hint:"map موجودة في المصفوفات فقط. حوّل المدخل إلى مصفوفة قبل استخدامها.",tests:[[[3],[6]],[[[1,2]],[2,4]],[[[]],[]]]},
-{id:"fname",fn:"findName",d:2,xp:40,title:"مستخدم غير موجود",desc:"الدالة <b>findName(users, id)</b> ترجع اسم المستخدم، أو <code>'Guest'</code> إذا لم يوجد. مع رقم غير موجود ظهرت الرسالة:<br><code>TypeError: Cannot read properties of undefined (reading 'name')</code>",
- code:L(["function findName(users, id) {","  return users.find(u => u.id === id).name;","}"]),
- hint:"find ترجع undefined عند عدم الوجود. افحص النتيجة قبل قراءة name.",tests:[[[[{id:1,name:"Ali"}],1],"Ali"],[[[{id:1,name:"Ali"}],5],"Guest"],[[[],1],"Guest"]]},
-{id:"cfg",fn:"parseConfig",d:2,xp:40,title:"JSON تالف",desc:"الدالة <b>parseConfig</b> تقرأ الإعدادات من نص JSON، وترجع كائنًا فارغًا <code>{}</code> إذا كان النص تالفًا. مع نص تالف ظهرت الرسالة:<br><code>SyntaxError: Unexpected token o in JSON at position 1</code>",
- code:L(["function parseConfig(text) {","  return JSON.parse(text);","}"]),
- hint:"JSON.parse ترمي استثناءً عند الخطأ. كيف تلتقط الاستثناء وتتابع؟",tests:[[['{"a":1}'],{a:1}],[["not json"],{}],[[""],{}]]},
-{id:"vals",fn:"sumValues",d:2,xp:40,title:"ليس قابلًا للتكرار",desc:"الدالة <b>sumValues</b> تجمع قيم كائن مثل <code>{a: 1, b: 2}</code>. عند تشغيلها ظهرت الرسالة:<br><code>TypeError: obj is not iterable</code>",
- code:L(["function sumValues(obj) {","  let total = 0;","  for (const v of obj) {","    total += v;","  }","  return total;","}"]),
- hint:"for...of تعمل على المصفوفات والنصوص لا على الكائنات العادية. كيف تحصل على قيم الكائن كمصفوفة؟",tests:[[[{a:1,b:2}],3],[[{}],0],[[{x:10,y:-4,z:1}],7]]},
-{id:"uname",fn:"getUserName",d:3,xp:55,title:"نسيت await",desc:"الدالة <b>getUserName(fetchUser, id)</b> تجلب مستخدمًا بطريقة غير متزامنة وترجع اسمه، لكنها ترجع <code>undefined</code> بدون أي رسالة خطأ.",
- code:L(["async function getUserName(fetchUser, id) {","  const user = fetchUser(id);","  return user.name;","}"]),
- hint:"fetchUser ترجع Promise وليس المستخدم نفسه. ماذا يجب أن تفعل قبل قراءة name؟",
- chk:f=>[{call:"await getUserName(fetchUser, 7)",got:f(id=>Promise.resolve({name:"U"+id}),7),exp:"U7"}]},
-{id:"ltot",fn:"loadTotal",d:3,xp:55,title:"سلسلة مقطوعة",desc:"الدالة <b>loadTotal(fetchPrices)</b> ترجع Promise بمجموع الأسعار. لكن النتيجة النهائية دائمًا <code>undefined</code>.",
- code:L(["function loadTotal(fetchPrices) {","  return fetchPrices().then(prices => {","    prices.reduce((a, b) => a + b, 0);","  });","}"]),
- hint:"الدالة السهمية التي لها أقواس {} لا ترجع شيئًا من تلقاء نفسها.",
- chk:f=>[{call:"await loadTotal(() => Promise.resolve([1, 2, 3]))",got:f(()=>Promise.resolve([1,2,3])),exp:6}]},
-{id:"mapa",fn:"mapAsync",d:3,xp:65,title:"forEach لا تنتظر",desc:"الدالة <b>mapAsync(nums, fn)</b> تطبّق دالة غير متزامنة على كل عنصر وترجع النتائج بنفس الترتيب. لكنها ترجع مصفوفة فارغة.",
- code:L(["async function mapAsync(nums, fn) {","  const out = [];","  nums.forEach(async (n) => {","    out.push(await fn(n));","  });","  return out;","}"]),
- hint:"forEach تتجاهل الوعود التي ترجعها الدالة. جرّب Promise.all مع map.",
- chk:f=>[{call:"await mapAsync([1, 2, 3], n => delay(n * 2))",got:f([1,2,3],n=>new Promise(r=>setTimeout(()=>r(n*2),20))),exp:[2,4,6]}]},
-];
-const META={sum:["حلقات","حلقة تمر على فهرس زائد يقرأ undefined، فيتحول المجموع إلى NaN. آخر فهرس صحيح هو length - 1، أي استخدم < بدل <=."],
-even:["منطق","باقي قسمة العدد الزوجي على 2 هو صفر. عكس الشرط يعكس كل النتائج."],
-rev:["نصوص","reverse تعمل على المصفوفات فقط. بعد split وreverse تحتاج join لإرجاع نص."],
-max:["حالات حدّية","البدء من 0 يفترض أن في المصفوفة رقمًا موجبًا. ابدأ من أول عنصر أو من -Infinity."],
-vow:["تعبيرات نمطية","match بدون العلامة g ترجع أول تطابق فقط. العلامة g تبحث في النص كله."],
-fact:["استدعاء ذاتي","كل دالة ذاتية تحتاج حالة توقف تغطي كل المدخلات. المضروب للصفر يساوي 1، وبدونها يستمر الاستدعاء حتى تفيض الذاكرة."],
-last:["مصفوفات","الفهارس تبدأ من الصفر، فآخر عنصر فهرسه length - 1. هذا من أشهر أخطاء الإزاحة بواحد (off-by-one)."],
-same:["أنواع البيانات","== يحوّل الأنواع قبل المقارنة فتنتج نتائج مفاجئة مثل 0 == false. استخدم === دائمًا إلا لسبب واضح."],
-fizz:["منطق","ترتيب الشروط مهم: الشرط الأكثر تحديدًا يجب أن يأتي أولًا، وإلا يلتقط شرط أعم الحالة قبله."],
-avg:["حالات حدّية","القسمة على length الفارغ تعطي NaN. افحص الحالات الحدّية مثل المصفوفة الفارغة قبل أي عملية حسابية."],
-uniq:["مصفوفات","indexOf ترجع أول موضع للعنصر، فالعنصر يكون في أول ظهور له حين يساوي موضعه الحالي. هذه هي الطريقة الكلاسيكية للإزالة، والبديل الأسرع [...new Set(arr)]."],
-sortn:["مصفوفات","sort بدون دالة مقارنة ترتب كنصوص فيأتي 10 قبل 9. مرّر (a, b) => a - b. تنبيه: sort تعدّل المصفوفة الأصلية."],
-pal:["نصوص","نظّف النص قبل المقارنة: حوّله لأحرف صغيرة واحذف غير الحروف والأرقام بتعبير نمطي."],
-wc:["كائنات","خاصية غير موجودة قيمتها undefined، وundefined + 1 تساوي NaN. هيّئ القيمة الابتدائية بـ (counts[w] || 0) + 1."],
-money:["الأعداد العشرية","الأعداد العشرية تُخزَّن تقريبيًا في الحاسوب (0.1 + 0.2 ≠ 0.3). في التطبيقات المالية قرّب النتيجة أو اعمل بأصغر وحدة كأعداد صحيحة."],
-num:["أنواع البيانات","|| يعامل 0 والنص الفارغ وNaN كلها كقيمة خاطئة. استخدم فحوصات صريحة أو ?? عندما يكون الصفر قيمة صالحة."],
-clos:["نطاق المتغيرات","var له نطاق الدالة لا الكتلة، فكل الدوال تشارك متغيرًا واحدًا. let ينشئ متغيرًا جديدًا في كل دورة."],
-esc:["أمان","ترتيب الاستبدال مهم: استبدل & أولًا وإلا هرّبت الرموز التي أضفتها للتو. هذا أساس الحماية من XSS."],
-imm:["الثبات","تعديل المدخلات يسبب أخطاء يصعب تتبعها لأن مكانًا آخر يستخدم نفس المصفوفة. أرجع نسخة جديدة: [...list, item]."],
-cap:["نصوص","s[0] على نص فارغ يعطي undefined فيحدث خطأ عند استدعاء دالة عليه. تحقق من الحالات الحدّية، واستخدم slice(1) لباقي النص."],
-clamp:["منطق","عند تركيب دوال، تتبّع القيمة بأمثلة على الورق. ترتيب max وmin هو الفرق بين نتيجة صحيحة ونتيجة ثابتة خاطئة."],
-dig:["أنواع البيانات","+ مع النصوص تدمج ولا تجمع. حوّل صراحةً بـ Number(ch) قبل الحساب."],
-range:["حلقات","اسأل نفسك دائمًا: هل الحد الأعلى مشمول أم مستثنى؟ ثم اختبر عند الحدود."],
-leap:["منطق","السنة الكبيسة تقبل القسمة على 4، إلا المئوية فلا تكون كبيسة إلا إذا قبلت القسمة على 400. القواعد ذات الاستثناءات تحتاج اختبارًا لكل استثناء."],
-city:["كائنات","قراءة خاصية من undefined توقف البرنامج. ?. تقرأ بأمان وترجع undefined، و?? تضع قيمة بديلة."],
-chunk:["حلقات","الخطوة في الحلقة ليست دائمًا 1. هنا نتقدم بمقدار size حتى لا تتداخل المجموعات."],
-rm:["مصفوفات","indexOf ترجع -1 عند عدم الوجود، وsplice مع -1 تحذف آخر عنصر. افحص هذه القيمة قبل أي عملية تعتمد على الفهرس، أو استخدم filter."],
-price:["الأعداد العشرية","الأرقام لا تحتفظ بالأصفار اليمنى. للعرض استخدم toFixed(2) التي ترجع نصًا منسقًا، وللحساب أبقِ القيمة رقمًا."],
-mail:["تعبيرات نمطية","فحص وجود @ فقط يقبل كثيرًا من المدخلات الخاطئة. تحقق من الأجزاء الثلاثة، وفي التطبيقات الحقيقية أكّد البريد برسالة تفعيل أيضًا."],
-days:["التواريخ","طرح تاريخين يعطي مللي ثانية، واليوم 86400000 منها. انتبه للمناطق الزمنية والتوقيت الصيفي عند وجود وقت داخل التاريخ."],
-flat:["مصفوفات","كثير من الدوال لها معاملات افتراضية تغيّر سلوكها. flat() تسطّح مستوى واحدًا، وflat(Infinity) تسطّح كل المستويات."],
-clone:["الثبات","الانتشار {...obj} ينسخ المستوى الأول فقط، أما الكائنات الداخلية فتبقى مشتركة. للنسخة العميقة استخدم structuredClone()."],
-cnt:["نطاق المتغيرات","المتغير داخل الدالة الداخلية يُنشأ من جديد في كل نداء. لحفظ الحالة عرّفه في النطاق الخارجي لتحتفظ به الـ closure."],
-cpos:["قراءة الأخطاء","رسالة Assignment to constant variable تعني أنك غيّرت متغيرًا معرَّفًا بـ const. استخدم let لما سيتغير، وconst لما لا يتغير."],
-dbl:["قراءة الأخطاء","رسالة is not a function تعني أنك تستدعي شيئًا ليس دالة على هذا النوع. تحقق من نوع القيمة بـ Array.isArray أو typeof قبل استدعاء دوال نوع معين."],
-fname:["قراءة الأخطاء","رسالة Cannot read properties of undefined من أكثر الرسائل شيوعًا. السبب أن قيمة قبل النقطة غير موجودة، وغالبًا نتيجة find أو دالة رجعت undefined. افحصها أو استخدم ?."],
-cfg:["قراءة الأخطاء","أي مدخل من خارج برنامجك (ملف، شبكة، مستخدم) غير موثوق. JSON.parse ترمي استثناءً عند الخطأ، فغلّفها بـ try/catch وحدّد قيمة بديلة."],
-vals:["قراءة الأخطاء","رسالة is not iterable تعني أن for...of تلقت شيئًا لا يمكن المرور عليه. استخدم Object.values أو Object.entries مع الكائنات."],
-uname:["غير متزامن","الدالة التي ترجع Promise تحتاج await قبل استخدام قيمتها، وإلا تعمل على الوعد نفسه وتحصل على undefined بدون أي رسالة خطأ."],
-ltot:["غير متزامن","الدالة السهمية بأقواس {} تحتاج return صريحًا، وبدونه ترجع undefined وتنكسر سلسلة then. هذا أحد أسباب أخطاء غياب القيمة في الشيفرة غير المتزامنة."],
-mapa:["غير متزامن","forEach لا تنتظر الدوال غير المتزامنة فتنتهي الدالة قبل اكتمال العمل. استخدم Promise.all(arr.map(fn)) أو for...of مع await."]};
-const PY=[
-{id:"pcolon",kind:"mc",lang:"py",d:1,xp:20,cat:"بايثون",title:"نقطتان ناقصتان",desc:`ما الذي سيمنع تشغيل هذه الشيفرة؟`,
- code:`def greet(name)
-    print("Hello " + name)`,
- opts:[`ينقص الرمز <code>:</code> في نهاية سطر <code>def</code>`,`الدالة تحتاج <code>return</code>`,`<code>print</code> لا تقبل نصًا`,`<code>name</code> كلمة محجوزة`],ans:0,
- hint:"كل كتلة في بايثون تبدأ بسطر ينتهي برمز معيّن.",
- why:`كل سطر يفتح كتلة (<code>def</code> و<code>if</code> و<code>for</code> و<code>while</code> و<code>class</code>) ينتهي بنقطتين <code>:</code>، وتأتي الكتلة بعده بإزاحة. غياب النقطتين يعطي SyntaxError.`},
-{id:"peq",kind:"mc",lang:"py",d:1,xp:20,cat:"بايثون",title:"علامة المساواة",desc:`ما سبب الخطأ في هذا الشرط؟`,
- code:`age = 18
-if age = 18:
-    print("adult")`,
- opts:[`استُخدمت <code>=</code> (إسناد) بدل <code>==</code> (مقارنة)`,`المتغير <code>age</code> يجب أن يكون نصًا`,`<code>print</code> تحتاج قوسين مزدوجين`,`<code>if</code> لا تقبل أرقامًا`],ans:0,
- hint:"هل نريد هنا أن نعطي قيمة، أم أن نقارن؟",
- why:`<code>=</code> تعطي قيمة لمتغير، و<code>==</code> تقارن قيمتين. استخدام الإسناد داخل شرط <code>if</code> يعطي SyntaxError في بايثون.`},
-{id:"pstr",kind:"mc",lang:"py",d:1,xp:25,cat:"بايثون",title:"نص مع رقم",desc:`تظهر الرسالة <code>TypeError: can only concatenate str (not "int") to str</code>. ما معناها؟`,
- code:`count = 3
-print("Items: " + count)`,
- opts:[`لا يمكن جمع نص مع رقم مباشرة، يجب تحويل أحدهما`,`المتغير <code>count</code> غير معرَّف`,`<code>print</code> لا تعمل مع الأرقام`,`يجب أن يكون النص بعلامتي اقتباس مفردتين`],ans:0,
- hint:"ما نوع كل من الطرفين حول علامة +؟",
- why:`<code>+</code> تجمع نصًا مع نص، أو رقمًا مع رقم فقط. حوّل الرقم بـ <code>str(count)</code> أو استخدم f-string: <code>f"Items: {count}"</code>.`},
-{id:"pidx",kind:"mc",lang:"py",d:1,xp:25,cat:"بايثون",title:"خارج الحدود",desc:`ما الخطأ الذي سيظهر في هذه الشيفرة؟`,
- code:`items = [10, 20, 30]
-for i in range(len(items) + 1):
-    print(items[i])`,
- opts:[`<code>IndexError</code> بسبب <code>+ 1</code> في <code>range</code>`,`<code>KeyError</code> بسبب <code>items</code>`,`<code>NameError</code> بسبب <code>i</code>`,`لا خطأ، تُطبع الأرقام الثلاثة`],ans:0,
- hint:"كم عنصرًا في القائمة؟ وإلى أي فهرس سيصل i؟",
- why:`فهارس القائمة من 0 إلى <code>len - 1</code>، و<code>range(n)</code> تنتهي عند n-1، فإضافة 1 تعطي فهرسًا غير موجود. والأفضل أصلًا <code>for item in items</code>.`},
-{id:"pret",kind:"mc",lang:"py",d:1,xp:25,cat:"بايثون",title:"نسيت return",desc:`ماذا تطبع هذه الشيفرة؟`,
- code:`def square(x):
-    x * x
-
-print(square(4))`,
- opts:[`<code>16</code>`,`<code>None</code>`,`<code>TypeError</code>`,`<code>4</code>`],ans:1,
- hint:"هل ترجع الدالة شيئًا بشكل صريح؟",
- why:`الدالة بدون <code>return</code> ترجع <code>None</code> تلقائيًا، حتى لو حسبت قيمة داخلها. أضف <code>return x * x</code>.`},
-{id:"pinput",kind:"mc",lang:"py",d:1,xp:25,cat:"بايثون",title:"الإدخال نص دائمًا",desc:`أدخل المستخدم 2 ثم 3. ماذا تطبع هذه الشيفرة؟`,
- code:`a = input()
-b = input()
-print(a + b)`,
- opts:[`<code>5</code>`,`<code>23</code>`,`<code>TypeError</code>`,`<code>None</code>`],ans:1,
- hint:"ما نوع القيمة التي ترجعها input؟",
- why:`<code>input()</code> ترجع نصًا دائمًا، وجمع نصين يدمجهما فيصبح الناتج 23. حوّل بـ <code>int(input())</code> قبل الحساب.`},
-{id:"pstrimm",kind:"mc",lang:"py",d:2,xp:35,cat:"بايثون",title:"النصوص لا تتغير",desc:`ما نتيجة تشغيل هذه الشيفرة؟`,
- code:`s = "nile"
-s[0] = "N"
-print(s)`,
- opts:[`<code>TypeError</code> لأن النصوص لا تُعدَّل بالفهرس`,`تطبع <code>Nile</code>`,`تطبع <code>nile</code>`,`<code>IndexError</code>`],ans:0,
- hint:"هل يمكن تغيير حرف داخل نص موجود؟",
- why:`النصوص في بايثون غير قابلة للتعديل (immutable). أنشئ نصًا جديدًا: <code>s = "N" + s[1:]</code>.`},
-{id:"pprec",kind:"mc",lang:"py",d:2,xp:35,cat:"بايثون",title:"أولوية العمليات",desc:`نريد متوسط 4 و8 فنتوقع <code>6.0</code>، لكن تظهر قيمة أخرى. لماذا؟`,
- code:`def average(a, b):
-    return a + b / 2
-
-print(average(4, 8))`,
- opts:[`القسمة تُنفَّذ قبل الجمع، فنحتاج أقواسًا <code>(a + b) / 2</code>`,`بايثون تقرّب النتيجة لأقرب عدد صحيح`,`<code>b</code> يجب أن يكون نصًا`,`استخدمنا <code>return</code> بدل <code>print</code>`],ans:0,
- hint:"أي العمليتين تُحسب أولًا: الجمع أم القسمة؟",
- why:`القسمة والضرب أعلى أولوية من الجمع والطرح، فالناتج هنا 8.0. استخدم الأقواس لتوضيح الترتيب الذي تريده.`},
-{id:"pkey",kind:"mc",lang:"py",d:2,xp:35,cat:"بايثون",title:"مفتاح غير موجود",desc:`ما الذي سيظهر؟ وما أفضل طريقة لإرجاع قيمة بديلة؟`,
- code:`prices = {"tea": 5, "coffee": 8}
-print(prices["juice"])`,
- opts:[`<code>KeyError</code> والحل <code>prices.get("juice", 0)</code>`,`<code>IndexError</code> والحل <code>prices[0]</code>`,`<code>NameError</code> والحل تعريف <code>juice</code>`,`لا خطأ، تُرجع <code>None</code>`],ans:0,
- hint:"ماذا يحدث عند قراءة مفتاح غير موجود بالأقواس المربعة؟",
- why:`القراءة بالأقواس المربعة ترمي KeyError إذا لم يوجد المفتاح، أما <code>get(key, default)</code> فترجع قيمة بديلة بدون خطأ.`},
-{id:"pis",kind:"mc",lang:"py",d:2,xp:40,cat:"بايثون",title:"== أم is",desc:`ماذا تطبع هذه الشيفرة؟`,
- code:`a = [1, 2]
-b = [1, 2]
-print(a == b)
-print(a is b)`,
- opts:[`<code>True</code> ثم <code>True</code>`,`<code>True</code> ثم <code>False</code>`,`<code>False</code> ثم <code>False</code>`,`<code>False</code> ثم <code>True</code>`],ans:1,
- hint:"هل القائمتان نفس الكائن في الذاكرة، أم نسختان متساويتان؟",
- why:`<code>==</code> تقارن القيم، أما <code>is</code> فتقارن الهوية: هل هما نفس الكائن؟ استخدم <code>is</code> مع <code>None</code> فقط، مثل <code>if x is None</code>.`},
-{id:"pdef",kind:"mc",lang:"py",d:3,xp:55,cat:"بايثون",title:"القيمة الافتراضية المتغيرة",desc:`ماذا تطبع هذه الشيفرة؟`,
- code:`def add_item(item, items=[]):
-    items.append(item)
-    return items
-
-print(add_item(1))
-print(add_item(2))`,
- opts:[`<code>[1]</code> ثم <code>[2]</code>`,`<code>[1]</code> ثم <code>[1, 2]</code>`,`<code>[1, 2]</code> ثم <code>[1, 2]</code>`,`خطأ أثناء التشغيل`],ans:1,
- hint:"متى تُنشأ القائمة الافتراضية: عند كل نداء أم مرة واحدة؟",
- why:`القيمة الافتراضية تُنشأ مرة واحدة عند تعريف الدالة وتُشارك بين كل النداءات. استخدم <code>items=None</code> ثم <code>if items is None: items = []</code> داخل الدالة.`},
-{id:"pscope",kind:"mc",lang:"py",d:3,xp:55,cat:"بايثون",title:"نطاق المتغير",desc:`ماذا يحدث عند تشغيل هذه الشيفرة؟`,
- code:`total = 0
-
-def add(n):
-    total += n
-
-add(5)`,
- opts:[`<code>UnboundLocalError</code> لأن <code>total</code> تُعامل كمتغير محلي داخل الدالة`,`تصبح <code>total</code> تساوي 5`,`<code>NameError</code> لأن <code>add</code> غير معرَّفة`,`<code>SyntaxError</code> في سطر <code>def</code>`],ans:0,
- hint:"عندما تُسند قيمة لاسم داخل دالة، ما نطاق هذا الاسم؟",
- why:`الإسناد داخل الدالة يجعل الاسم محليًا، فتحاول الدالة قراءة total المحلي قبل أن يُعرَّف. الأفضل أن ترجع القيمة من الدالة، و<code>global</code> للضرورة فقط.`},
-{id:"pmut",kind:"mc",lang:"py",d:3,xp:55,cat:"بايثون",title:"الحذف أثناء التكرار",desc:`نريد حذف الأعداد الزوجية، لكن النتيجة ليست قائمة فارغة. ماذا تطبع؟ ولماذا؟`,
- code:`nums = [2, 4, 6, 8]
-for n in nums:
-    if n % 2 == 0:
-        nums.remove(n)
-print(nums)`,
- opts:[`<code>[4, 8]</code> لأن حذف عنصر أثناء التكرار يغيّر الفهارس فيُتخطى عنصر`,`<code>[]</code> كما هو متوقع`,`<code>[2, 4, 6, 8]</code> لأن <code>remove</code> لا تعمل`,`<code>ValueError</code>`],ans:0,
- hint:"ماذا يحدث لمواضع العناصر بعد حذف العنصر الأول؟",
- why:`عند حذف عنصر من قائمة أثناء المرور عليها تنزاح العناصر ويتخطى التكرار بعضها. أنشئ قائمة جديدة بدلًا من التعديل: <code>[n for n in nums if n % 2 != 0]</code>.`},
-{id:"pcopy",kind:"mc",lang:"py",d:3,xp:55,cat:"بايثون",title:"النسخة السطحية",desc:`ماذا تطبع هذه الشيفرة؟`,
- code:`a = [[0, 0], [0, 0]]
-b = a.copy()
-b[0][0] = 9
-print(a[0][0])`,
- opts:[`<code>0</code>`,`<code>9</code>`,`<code>[0, 0]</code>`,`خطأ أثناء التشغيل`],ans:1,
- hint:"هل تنسخ copy القوائم الداخلية أم تشاركها؟",
- why:`<code>copy()</code> تنسخ المستوى الأول فقط، فالقوائم الداخلية مشتركة بين النسختين. للنسخة العميقة استخدم <code>copy.deepcopy(a)</code>.`}
-];
-CH.push(...PY);
-const TR=[
-{id:"t1",t:"البداية",d:"أساسيات الجافاسكربت: حلقات ومنطق ونصوص.",ic:"M5 12h14M13 6l6 6-6 6",ids:["sum","even","rev","last","same","fizz","cap","clamp","dig","range"]},
-{id:"t2",t:"قارئ الأخطاء",d:"تعلّم قراءة رسائل الأخطاء الحقيقية والوصول إلى سببها.",ic:"M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",ids:["cpos","dbl","fname","vals","cfg","city","avg","rm"]},
-{id:"t3",t:"فخاخ البيانات",d:"حالات حدّية وأنواع وأرقام وتواريخ تخدع المبرمجين.",ic:"M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7",ids:["max","uniq","sortn","wc","pal","vow","money","price","num","leap","days","chunk"]},
-{id:"t4",t:"المتقدّم",d:"نطاق المتغيرات وغير المتزامن والثبات والأمان.",ic:"M13 2L4 14h7l-1 8 9-12h-7z",ids:["clos","cnt","imm","clone","flat","esc","fact","mail","uname","ltot","mapa"]},
-{id:"t5",t:"بايثون: الأساسيات",d:"اقرأ شيفرة بايثون وحدّد الخطأ، من أخطاء الصياغة إلى أخطاء النوع والفهرس.",ic:"M8 6l-5 6 5 6M16 6l5 6-5 6",ids:["pcolon","peq","pstr","pidx","pret","pinput","pstrimm","pprec","pkey"]},
-{id:"t6",t:"بايثون: الفخاخ",d:"سلوكيات بايثون المفاجئة التي توقع حتى المحترفين.",ic:"M12 3l9 16H3z",ids:["pis","pdef","pscope","pmut","pcopy"]}];
-CH.forEach(c=>{if(META[c.id]){c.cat=META[c.id][0];c.why=META[c.id][1]}});
-CH.sort((x,y)=>x.d-y.d);
-const RANKS=["متدرّب","مصحّح","صائد أخطاء","مهندس النيل","حارس الشيفرة"];
-const AC=[
-{id:"first",t:"أول إصلاح",s:"أصلح أول خطأ",g:1,p:s=>s.n,ic:"M5 13l4 4L19 7"},
-{id:"half",t:"في منتصف النهر",s:"أصلح 3 أخطاء",g:3,p:s=>s.n,ic:"M3 12c3-4 6 4 9 0s6 4 9 0"},
-{id:"all",t:"سيّد النيل",s:"أصلح كل التحديات",g:CH.length,p:s=>s.n,ic:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"},
-{id:"clean",t:"بدون تلميح",s:"أصلح 3 أخطاء دون استخدام تلميح",g:3,p:s=>s.clean,ic:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"},
-{id:"acc",t:"تصويب دقيق",s:"أصلح 3 أخطاء من أول محاولة",g:3,p:s=>s.first,ic:"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"},
-{id:"str3",t:"ثلاثة أيام متتالية",s:"حافظ على سلسلة 3 أيام",g:3,p:s=>s.streak,ic:"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"},
-{id:"ten",t:"عشرة إصلاحات",s:"أصلح 10 أخطاء",g:10,p:s=>s.n,ic:"M12 3v18M3 12h18"},
-{id:"twenty",t:"عشرون إصلاحًا",s:"أصلح 20 خطأً",g:20,p:s=>s.n,ic:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"},
-{id:"track",t:"خريج مسار",s:"أنهِ مسارًا كاملًا",g:1,p:s=>s.tdone,ic:"M5 21V4M5 4h11l-2 4 2 4H5"},
-{id:"hard",t:"قاهر الصعب",s:"أصلح تحديًا صعبًا",g:1,p:s=>s.hard,ic:"M4 20l6-14 4 8 2-4 4 10z"}
-];
-const MORE=[{n:"طقس السودان",d:"طقس دقيق لمدن السودان",u:""},{n:"Kairos",d:"تطبيق التركيز وإدارة الوقت",u:""}];
-
-/* ===== State ===== */
-const K="debugnile.v1";
-let S=JSON.parse(localStorage.getItem(K)||"null")||{solved:{},att:0,ok:0,days:{},xp:0,unl:[],set:{fs:14,hap:true,snd:true}};
-const fmt=v=>{if(v===undefined)return"undefined";if(typeof v==="number"&&!isFinite(v))return String(v);try{return JSON.stringify(v,(k,x)=>typeof x==="number"&&!isFinite(x)?String(x):x===undefined?"undefined":x)}catch(e){return String(v)}};
-const save=()=>localStorage.setItem(K,JSON.stringify(S));
-const $=id=>document.getElementById(id);
-const dk=d=>{const x=new Date(d);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()};
-const ico=p=>`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`;
-const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-function streak(){let n=0,d=new Date();if(!S.days[dk(d)])d.setDate(d.getDate()-1);while(S.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n}
-function agg(){const v=Object.values(S.solved);return{n:v.length,clean:v.filter(x=>!x.h).length,first:v.filter(x=>x.a===1).length,hard:CH.filter(c=>c.d===3&&S.solved[c.id]).length,streak:streak(),tdone:TR.filter(t=>t.ids.every(id=>S.solved[id])).length}}
-function lvl(){const l=Math.floor(S.xp/100);return{l:l+1,p:S.xp%100,r:RANKS[Math.min(l,RANKS.length-1)]}}
-const buzz=n=>{if(S.set.hap&&navigator.vibrate)navigator.vibrate(n)};
-let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
-function beep(ok){if(!S.set.snd)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:200;o.type="sine";g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.25);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25)}catch(e){}}
-
-function nextUn(){
-  if(curTrack){const t=TR.find(x=>x.id===curTrack);return t.ids.map(id=>CH.find(c=>c.id===id)).find(c=>c&&!S.solved[c.id])||null}
-  return CH.find(c=>!S.solved[c.id]&&c.lang!=="py")||CH.find(c=>!S.solved[c.id])||null}
-const SOL={"sum": "function sum(arr) {\n  let total = 0;\n  for (let i = 0; i < arr.length; i++) {\n    total += arr[i];\n  }\n  return total;\n}", "isEven": "function isEven(n) {\n  return n % 2 === 0;\n}", "reverse": "function reverse(s) {\n  return s.split('').reverse().join('');\n}", "maxOf": "function maxOf(arr) {\n  let m = -Infinity;\n  for (const x of arr) {\n    if (x > m) m = x;\n  }\n  return m;\n}", "countVowels": "function countVowels(s) {\n  const m = s.match(/[aeiou]/g);\n  return m ? m.length : 0;\n}", "factorial": "function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}", "getLast": "function getLast(arr) {\n  return arr[arr.length - 1];\n}", "isSame": "function isSame(a, b) {\n  return a === b;\n}", "fizzBuzz": "function fizzBuzz(n) {\n  if (n % 15 === 0) return 'FizzBuzz';\n  if (n % 3 === 0) return 'Fizz';\n  if (n % 5 === 0) return 'Buzz';\n  return String(n);\n}", "average": "function average(arr) {\n  let sum = 0;\n  for (const x of arr) sum += x;\n  if (arr.length === 0) return 0;\n  return sum / arr.length;\n}", "unique": "function unique(arr) {\n  return arr.filter((x, i) => arr.indexOf(x) === i);\n}", "sortNumbers": "function sortNumbers(arr) {\n  return arr.sort((a, b) => a - b);\n}", "isPalindrome": "function isPalindrome(s) {\n  const t = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n  return t === t.split('').reverse().join('');\n}", "wordCount": "function wordCount(text) {\n  const counts = {};\n  for (const w of text.split(' ')) {\n    counts[w] = (counts[w] || 0) + 1;\n  }\n  return counts;\n}", "addPrices": "function addPrices(a, b) {\n  return Math.round((a + b) * 100) / 100;\n}", "toNumber": "function toNumber(s) {\n  if (s.trim() === '' || isNaN(Number(s))) return null;\n  return Number(s);\n}", "makeGetters": "function makeGetters(n) {\n  const fns = [];\n  for (let i = 0; i < n; i++) {\n    fns.push(() => i);\n  }\n  return fns;\n}", "escapeHtml": "function escapeHtml(s) {\n  return s\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;');\n}", "addItem": "function addItem(list, item) {\n  return [...list, item];\n}", "capitalize": "function capitalize(s) {\n  if (!s) return s;\n  return s[0].toUpperCase() + s.slice(1);\n}", "clamp": "function clamp(n, min, max) {\n  return Math.min(max, Math.max(min, n));\n}", "sumDigits": "function sumDigits(n) {\n  let total = 0;\n  for (const ch of String(n)) {\n    total += Number(ch);\n  }\n  return total;\n}", "range": "function range(start, end) {\n  const out = [];\n  for (let i = start; i <= end; i++) out.push(i);\n  return out;\n}", "isLeapYear": "function isLeapYear(y) {\n  return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;\n}", "getCity": "function getCity(user) {\n  return user.address?.city ?? 'Unknown';\n}", "chunk": "function chunk(arr, size) {\n  const out = [];\n  for (let i = 0; i < arr.length; i += size) {\n    out.push(arr.slice(i, i + size));\n  }\n  return out;\n}", "removeItem": "function removeItem(list, x) {\n  const copy = [...list];\n  const i = copy.indexOf(x);\n  if (i !== -1) copy.splice(i, 1);\n  return copy;\n}", "formatPrice": "function formatPrice(n) {\n  return n.toFixed(2);\n}", "isValidEmail": "function isValidEmail(s) {\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(s);\n}", "daysBetween": "function daysBetween(a, b) {\n  return Math.abs(new Date(b) - new Date(a)) / 86400000;\n}", "flatten": "function flatten(arr) {\n  return arr.flat(Infinity);\n}", "deepClone": "function deepClone(obj) {\n  return structuredClone(obj);\n}", "makeCounter": "function makeCounter() {\n  let count = 0;\n  return function () {\n    count++;\n    return count;\n  };\n}", "countPositives": "function countPositives(arr) {\n  let count = 0;\n  for (const x of arr) {\n    if (x > 0) count++;\n  }\n  return count;\n}", "doubleValues": "function doubleValues(input) {\n  return [].concat(input).map(x => x * 2);\n}", "findName": "function findName(users, id) {\n  const user = users.find(u => u.id === id);\n  return user ? user.name : 'Guest';\n}", "parseConfig": "function parseConfig(text) {\n  try {\n    return JSON.parse(text);\n  } catch (e) {\n    return {};\n  }\n}", "sumValues": "function sumValues(obj) {\n  let total = 0;\n  for (const v of Object.values(obj)) {\n    total += v;\n  }\n  return total;\n}", "getUserName": "async function getUserName(fetchUser, id) {\n  const user = await fetchUser(id);\n  return user.name;\n}", "loadTotal": "function loadTotal(fetchPrices) {\n  return fetchPrices().then(prices => {\n    return prices.reduce((a, b) => a + b, 0);\n  });\n}", "mapAsync": "async function mapAsync(nums, fn) {\n  return Promise.all(nums.map(fn));\n}"};
-/* ===== Views ===== */
-let tab="home",filt="all";
-const TABS=[["home","الرئيسية","M4 11l8-7 8 7v9H4z"],["stats","الإحصائيات","M5 20V10M12 20V4M19 20v-7"],["ach","الإنجازات","M8 4h8v5a4 4 0 0 1-8 0zM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3M12 13v4M8 20h8"],["set","الإعدادات","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .5-1.5-1.5.5-2-3-1-1 2h-2l-1-2-3 1 .5 2L5.5 8 3.5 8.5l-1 3 2 1v2l-2 1 1 3 2-.5L7 20l-.5 2 3 1 1-2h2l1 2 3-1-.5-2 1.5-1.5 2 .5 1-3-2-1z"]];
-function nav(){$("nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-t="${t[0]}">${ico(t[2])}<span>${t[1]}</span></button>`).join("")}
-function diff(d){return[1,2,3].map(i=>`<i class="${i<=d?"f":""}"></i>`).join("")}
-function home(){
-  const v=lvl(),a=agg();
-  curTrack=null;const next=nextUn();
-  let h=`<div class="hero"><div class="rank">${v.r}</div><div class="lvl">المستوى ${ar(v.l)}</div>
-  <div class="river"><i id="rv"></i></div><div class="row"><span>${ar(v.p)} / ١٠٠ نقطة</span><span>${ar(S.xp)} نقطة كلية</span></div></div>
-  <div class="chips"><div class="chip"><b>${ar(a.n)}/${ar(CH.length)}</b><small>تم إصلاحها</small></div><div class="chip"><b>${ar(a.streak)}</b><small>أيام متتالية</small></div></div>`;
-  h+=`<button class="card" data-kit style="margin-top:14px"><div class="dot">${ico("M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z")}</div><div class="t"><b>حقيبة المنقّح</b><small>منهجية الحل وقاموس رسائل الأخطاء</small></div></button>`;
-  if(next)h+=`<h2>التحدي التالي</h2><button class="card daily" data-c="${next.id}"><div class="dot">${ico("M8 6l-5 6 5 6M16 6l5 6-5 6")}</div><div class="t"><b>${next.title}</b><small>+${ar(next.xp)} نقطة</small></div><div class="diff">${diff(next.d)}</div></button>`;
-  else h+=`<h2>أنهيت كل التحديات</h2><div class="task">أصلحت كل الأخطاء المتاحة. عُد قريبًا لتحديات جديدة.</div>`;
-  const cats=["الكل",...new Set(CH.map(c=>c.cat))];h+=`<h2>كل التحديات</h2><div class="fl">${cats.map(k=>`<button class="${(k==="الكل"?"all":k)===filt?"on":""}" data-fl="${k==="الكل"?"all":k}">${k}</button>`).join("")}</div>`+CH.map((c,i)=>{if(filt!=="all"&&c.cat!==filt)return"";const s=S.solved[c.id];return `<button class="card" data-c="${c.id}"><div class="dot ${s?"done":""}">${s?ico("M5 13l4 4L19 7"):ar(CH.indexOf(c)+1)}</div><div class="t"><b>${c.title}</b><small>${s?"تم الإصلاح":""+c.cat+" • +"+ar(c.xp)+" نقطة"}</small></div><div class="diff">${diff(c.d)}</div></button>`}).join("");
-  $("view").innerHTML=h;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$("rv");if(r)r.style.width=Math.max(v.p,4)+"%"}));
-}
-function stats(){
-  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return{k:dk(d),n:S.days[dk(d)]||0,w:["ح","ن","ث","ر","خ","ج","س"][d.getDay()]}});
-  const mx=Math.max(1,...days.map(d=>d.n));const a=agg();
-  const acc=S.att?Math.round(S.ok/S.att*100):0;
-  const times=Object.values(S.solved).map(x=>x.t);const avg=times.length?Math.round(times.reduce((x,y)=>x+y,0)/times.length):0;
-  $("view").innerHTML=`<h2 style="margin-top:8px">آخر ٧ أيام</h2><div class="bars">${days.map((d,i)=>`<div class="${i===6?"today":""}">${d.n?ar(d.n):""}<span style="height:${d.n/mx*100}%"></span>${d.w}</div>`).join("")}</div>
-  <h2>أداؤك</h2><div class="grid2">
-  <div class="chip"><b>${ar(acc)}٪</b><small>دقة المحاولات</small></div>
-  <div class="chip"><b>${ar(S.att)}</b><small>إجمالي المحاولات</small></div>
-  <div class="chip"><b>${ar(avg)} ث</b><small>متوسط وقت الحل</small></div>
-  <div class="chip"><b>${ar(a.streak)}</b><small>السلسلة الحالية</small></div>
-  <div class="chip"><b>${ar(a.clean)}</b><small>حلول بلا تلميح</small></div>
-  <div class="chip"><b>${ar(S.xp)}</b><small>إجمالي النقاط</small></div></div>`;
-}
-function ach(){
-  const a=agg();
-  $("view").innerHTML=`<h2 style="margin-top:8px">${ar(S.unl.length)} من ${ar(AC.length)} إنجازات</h2>`+AC.map(x=>{const p=Math.min(x.p(a),x.g),on=S.unl.includes(x.id);return `<div class="ach ${on?"on":""}"><div class="ic">${ico(x.ic)}</div><div class="t"><b>${x.t}</b><small>${x.s}</small><div class="bar"><i style="width:${p/x.g*100}%"></i></div></div><small style="margin:0">${ar(p)}/${ar(x.g)}</small></div>`}).join("");
-}
-function sett(){
-  const sw=(k,t,s)=>`<button class="set" data-s="${k}"><div class="t"><b>${t}</b><small>${s}</small></div><div class="sw ${S.set[k]?"on":""}"></div></button>`;
-  $("view").innerHTML=`<h2 style="margin-top:8px">المحرر</h2>
-  <div class="set"><div class="t"><b>حجم خط الشيفرة</b><small>${ar(S.set.fs)} بكسل</small></div><div class="stp"><button data-f="-1">−</button><button data-f="1">+</button></div></div>
-  <h2>التجربة</h2>${sw("hap","الاهتزاز","عند نجاح الإصلاح أو فشله")}${sw("snd","الصوت","نغمة قصيرة عند التحقق")}
-  <h2>البيانات</h2>${window.__priv?`<button class="set" data-priv><div class="t"><b>خيارات الخصوصية والإعلانات</b><small>تعديل موافقتك على الإعلانات</small></div></button>`:""}<button class="set" data-reset><div class="t"><b class="danger">مسح كل التقدم</b><small>يحذف النقاط والإنجازات والإحصائيات</small></div></button>`;
-}
-function render(){nav();({home,stats,ach,set:sett})[tab]();$("sn").textContent=ar(streak());$("view").scrollTop=0}
-
-const KW=/^(function|return|if|else|for|while|do|const|let|var|new|of|in|typeof|async|await|break|continue|switch|case|default|throw|try|catch|finally|class|extends|this|delete|instanceof|void)$/,LT=/^(true|false|null|undefined|NaN|Infinity)$/;
-const TK=/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?|`(?:\\.|[^`\\])*`?)|(\d[\d_]*\.?\d*(?:e[+-]?\d+)?|\.\d+)|([A-Za-z_$][\w$]*)|(\s+)|([\s\S])/y;
-const RX=/\/(?![*\/])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^\/\\\n\[])+\/[a-z]*/y;
-const KWP=/^(def|return|if|elif|else|for|while|in|not|and|or|is|import|from|as|class|try|except|finally|raise|with|pass|break|continue|lambda|yield|global|nonlocal|del|assert|self|async|await)$/,LTP=/^(None|True|False)$/;
-const TKP=/(#[^\n]*)|("{3}[\s\S]*?(?:"{3}|$)|'{3}[\s\S]*?(?:'{3}|$)|[fFrRbB]{0,2}(?:'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?))|(\d[\d_]*\.?\d*(?:e[+-]?\d+)?|\.\d+)|([A-Za-z_]\w*)|(\s+)|([\s\S])/y;
-function hl(s,py){
-  const E=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),S=(c,t)=>`<span class="${c}">${E(t)}</span>`;
-  let o="",i=0,pv="",lw="",m;
-  while(i<s.length){
-    const T=py?TKP:TK;T.lastIndex=i;m=T.exec(s);if(!m)break;const t=m[0];i+=t.length;
-    if(m[1]){o+=S("c",t)}
-    else if(m[2]){o+=S("s",t);pv="n";lw=""}
-    else if(m[3]){o+=S("n",t);pv="n";lw=""}
-    else if(m[4]){
-      if((py?KWP:KW).test(t)){o+=S("k",t);pv="k";lw=t}
-      else if((py?LTP:LT).test(t)){o+=S("n",t);pv="n";lw=""}
-      else{const fn=lw==="function"||lw==="def"||lw==="class"||/^[ \t]*\(/.test(s.slice(i,i+40));o+=fn?S("f",t):E(t);pv="i";lw=""}
-    }
-    else if(m[5]){o+=t}
-    else{
-      if(!py&&t==="/"&&pv!=="i"&&pv!=="n"&&pv!==")"&&pv!=="]"){RX.lastIndex=i-1;const r=RX.exec(s);if(r){o+=S("r",r[0]);i=i-1+r[0].length;pv="n";lw="";continue}}
-      o+=S(/[{}()\[\];,.]/.test(t)?"p":"o",t);pv=t;lw=""
-    }
-  }
-  return o}
-function paint(){const h=$("hl"),c=$("code");h.innerHTML=hl(c.value)+"\n ";h.scrollTop=c.scrollTop;h.scrollLeft=c.scrollLeft}
-/* ===== Challenge ===== */
-let cur=null,t0=0,tries=0,hinted=false,sel=null,ord=[],curTrack=null,trv=null,revealed=false;
-function open(id,tk){
-  cur=CH.find(c=>c.id===id);tries=0;hinted=false;revealed=false;t0=Date.now();curTrack=tk||null;
-  $("chT").textContent=cur.title;$("chD").innerHTML=diff(cur.d);$("chTask").innerHTML=(cur.kind==="mc"?'<span class="tag">Python</span>':"")+cur.desc;
-  $("code").value=cur.code;$("code").scrollTop=0;$("code").scrollLeft=0;paint();$("hint").innerHTML="";$("res").innerHTML="";
-  $("hintBtn").textContent="تلميح";$("runBtn").textContent="تحقق من الإصلاح";$("runBtn").dataset.next="";
-  const mc=cur.kind==="mc";$("edw").style.display=mc?"none":"";$("mc").style.display=mc?"block":"none";sel=null;
-  if(mc){$("mc").innerHTML=mcHtml(cur.code);ord=[...cur.opts.keys()].sort(()=>Math.random()-.5);$("opts").innerHTML=ord.map((k,j)=>`<button class="opt" data-o="${j}">${cur.opts[k]}</button>`).join("");$("runBtn").textContent="تحقق من الإجابة"}else{$("opts").innerHTML="";$("mc").innerHTML=""}
-  $("ch").classList.add("open");history.pushState({c:1},"");
-}
-function closeCh(){$("ch").classList.remove("open");render();if($("tr").classList.contains("open"))drawTr()}
-async function run(){
-  if($("runBtn").dataset.next){try{window.Ads&&Ads.onNaturalBreak()}catch(e){}const ct=curTrack;closeCh();curTrack=ct;const n=nextUn();if(n)setTimeout(()=>open(n.id,ct),350);return}
-  if(cur.kind==="mc")return runMc();$("runBtn").disabled=true;tries++;S.att++;
-  let f,rows=[],pass=true;
-  try{f=new Function($("code").value+";return "+cur.fn+";")()}catch(e){rows.push(`<div class="f">خطأ في الصياغة: ${String(e.message).replace(/</g,"&lt;")}</div>`);pass=false}
-  if(f){
-    const items=cur.chk?await(async()=>{try{return await cur.chk(f)}catch(e){return[{call:"خطأ",got:"خطأ: "+e.message,exp:"-"}]}})():cur.tests.map(([a,exp])=>{let got;try{got=f(...a)}catch(e){got="خطأ: "+e.message}return{call:cur.fn+"("+a.map(x=>JSON.stringify(x)).join(", ")+")",got,exp}});
-    for(const it of items){try{it.got=await Promise.race([it.got,new Promise((_,r)=>setTimeout(()=>r(new Error("انتهت المهلة")),2000))])}catch(e){it.got="خطأ: "+e.message}const ok=JSON.stringify(it.got)===JSON.stringify(it.exp);if(!ok)pass=false;
-      rows.push(`<div class="${ok?"p":"f"}">${ok?"✓":"✗"} ${String(it.call).replace(/</g,"&lt;")} ${ok?"":"→ "+String(fmt(it.got)).replace(/</g,"&lt;")+" (المتوقع "+String(fmt(it.exp)).replace(/</g,"&lt;")+")"}</div>`)}
-  }
-  $("runBtn").disabled=false;$("res").innerHTML=rows.join("");$("res").scrollIntoView({behavior:"smooth",block:"end"});
-  if(!pass){beep(0);buzz([60,40,60]);return}
-  win();
-}
-function win(){S.ok++;beep(1);buzz(40);
-  $("hint").innerHTML=`<div class="hint" style="background:#46C79A18;border-color:#46C79A55;color:#B8EBD6"><b>الدرس:</b> ${cur.why}</div>`;
-  if(!S.solved[cur.id]){
-    const t=Math.round((Date.now()-t0)/1000);
-    S.solved[cur.id]={t,h:hinted,a:tries};S.xp+=Math.max(cur.xp-(hinted?10:0),5);
-    S.days[dk(new Date())]=(S.days[dk(new Date())]||0)+1;
-    const a=agg();AC.forEach(x=>{if(!S.unl.includes(x.id)&&x.p(a)>=x.g){S.unl.push(x.id);setTimeout(()=>toast("إنجاز جديد: "+x.t),900)}});
-    toast("أحسنت! تم إصلاح الخطأ");
-  }else toast("الحل صحيح");
-  save();$("sn").textContent=ar(streak());
-  $("runBtn").textContent=nextUn()?"التحدي التالي":(curTrack?"العودة للمسار":"العودة للرئيسية");$("runBtn").dataset.next="1";}
-
-function mcHtml(code){return code.split("\n").map((l,i)=>`<div class="ln"><i>${i+1}</i><span>${hl(l,true)||" "}</span></div>`).join("")}
-function runMc(){
-  if(sel===null){toast("اختر إجابة أولًا");return}
-  tries++;S.att++;
-  const bs=[...document.querySelectorAll(".opt")];
-  if(ord[sel]!==cur.ans){bs[sel].classList.remove("sel");bs[sel].classList.add("bad");sel=null;beep(0);buzz([60,40,60]);save();return}
-  bs.forEach((b,i)=>{b.disabled=true;b.classList.remove("sel");if(ord[i]===cur.ans)b.classList.add("good")});
-  win();$("hint").scrollIntoView({behavior:"smooth",block:"end"})}
-function chCard(c,n,tk){const s=S.solved[c.id];return `<button class="card" data-c="${c.id}" data-tk="${tk}"><div class="dot ${s?"done":""}">${s?ico("M5 13l4 4L19 7"):ar(n)}</div><div class="t"><b>${c.title}</b><small>${s?"تم الإصلاح":c.cat+" • +"+ar(c.xp)+" نقطة"}</small></div><div class="diff">${diff(c.d)}</div></button>`}
-function drawTr(){
-  const b=$("trB");
-  if(!trv){$("trT").textContent="المسارات";
-    b.innerHTML=`<p style="color:var(--mut);line-height:1.8;margin:4px 0 16px">كل مسار يجمع تحديات في موضوع واحد، من الأسهل إلى الأصعب.</p>`+TR.map(t=>{const d=t.ids.filter(id=>S.solved[id]).length,n=t.ids.length;return `<button class="card" data-tr="${t.id}"><div class="dot ${d===n?"done":""}">${ico(d===n?"M5 13l4 4L19 7":t.ic)}</div><div class="t"><b>${t.t}</b><small>${t.d}</small><div class="bar" style="margin-top:8px"><i style="width:${d/n*100}%"></i></div></div><small style="color:var(--mut)">${ar(d)}/${ar(n)}</small></button>`}).join("")}
-  else{const t=TR.find(x=>x.id===trv);$("trT").textContent=t.t;
-    b.innerHTML=`<p style="color:var(--mut);line-height:1.8;margin:4px 0 16px">${t.d}</p>`+t.ids.map((id,i)=>chCard(CH.find(c=>c.id===id),i+1,t.id)).join("")}}
-function trOpen(){$("tr").classList.add("open");history.pushState({t:1},"")}
-function closeTr(){$("tr").classList.remove("open");trv=null}
-function showHint(){$("hint").innerHTML=`<div class="hint">${cur.hint}</div>`+(revealed?"":`<button class="btn" id="revBtn" style="width:100%;margin-top:10px">كشف الحل بمشاهدة إعلان قصير</button>`)}
-async function reveal(){
-  if(revealed)return;
-  const b=$("revBtn");if(b)b.disabled=true;
-  let r={rewarded:true};
-  try{if(!S.solved[cur.id]&&window.Ads&&Ads.isReady())r=await Ads.showRewarded()}catch(e){}
-  if(!r.rewarded&&r.reason==="dismissed"){if(b)b.disabled=false;toast("شاهد الإعلان كاملًا لكشف الحل");return}
-  if(!r.rewarded)toast("لا يتوفر إعلان الآن، تم كشف الحل");
-  revealed=true;hinted=true;
-  if(cur.kind==="mc"){
-    sel=ord.indexOf(cur.ans);
-    document.querySelectorAll(".opt").forEach((o,i)=>{o.classList.remove("sel","bad");if(i===sel)o.classList.add("sel")});
-    $("hint").innerHTML=`<div class="hint">${cur.hint}<br><b>حدّدنا لك الإجابة الصحيحة. اضغط «تحقق من الإجابة».</b></div>`;
-  }else{
-    $("hint").innerHTML=`<div class="hint">${cur.hint}</div><p style="color:var(--mut);margin:12px 0 6px">الحل المقترح:</p><div class="mc" style="padding:12px 14px;white-space:pre">${hl(SOL[cur.fn]||"")}</div>`;
-  }
-  try{$("hint").scrollIntoView({behavior:"smooth",block:"end"})}catch(e){}
-}
-/* ===== Drawer & sheets ===== */
-function drawer(){
-  $("dr").innerHTML=`<div class="brand">Debug <span>Nile</span></div><div class="sub">أصلح الخطأ، اجرِ مع النيل</div>
-  <button class="dbtn" data-go="home">${ico("M4 11l8-7 8 7v9H4z")}الرئيسية</button>
-  <button class="dbtn" data-go="tracks">${ico("M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14")}المسارات</button>
-  <button class="dbtn" data-go="kit">${ico("M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z")}حقيبة المنقّح</button>
-  <button class="dbtn" data-go="about">${ico("M12 8v.01M11 12h1v5h1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z")}عن التطبيق</button>
-  <h2 style="font-size:15px;color:var(--mut)">المزيد من التطبيقات</h2>
-  ${MORE.map((m,i)=>`<button class="app" data-app="${i}"><div class="dot">${m.n[0]}</div><div><b>${m.n}</b><small>${m.d}</small></div></button>`).join("")}`;
-}
-function drOpen(o){$("dr").classList.toggle("on",o);$("scrim").classList.toggle("on",o||$("sheet").classList.contains("on"))}
-function sheet(h){$("sheet").innerHTML=h;$("sheet").classList.add("on");$("scrim").classList.add("on")}
-function sheetClose(){$("sheet").classList.remove("on");if(!$("dr").classList.contains("on"))$("scrim").classList.remove("on")}
-
-const STEPS=["أعد إنتاج الخطأ بأصغر مدخل ممكن، فلا يمكن إصلاح ما لا تستطيع تكراره.","اقرأ رسالة الخطأ كاملة: نوعها واسم الدالة ورقم السطر. غالبًا تقول لك المشكلة بوضوح.","اطبع القيم بـ console.log قبل السطر المشبوه وبعده لتعرف أين تخالف الواقع توقعك.","اعزل المشكلة: عطّل أجزاءً من الشيفرة حتى يختفي الخطأ، فتعرف أن آخر جزء عطّلته هو السبب.","غيّر شيئًا واحدًا في كل مرة ثم اختبر، وإلا لن تعرف أي تغيير أصلح المشكلة.","اكتب اختبارًا صغيرًا يغطي الحالة حتى لا يعود الخطأ لاحقًا."];
-const ERRS=[["TypeError: Cannot read properties of undefined","تقرأ خاصية من قيمة غير موجودة. افحص القيمة قبل النقطة أو استخدم ?."],["TypeError: x is not a function","تستدعي شيئًا ليس دالة. تحقق من الاسم ومن نوع القيمة."],["ReferenceError: x is not defined","متغير غير معرَّف أو خارج نطاقه أو فيه خطأ إملائي."],["TypeError: Assignment to constant variable","تغيّر متغيرًا معرَّفًا بـ const. استخدم let."],["SyntaxError: Unexpected token","قوس أو فاصلة أو علامة اقتباس ناقصة أو زائدة، غالبًا قبل السطر المذكور."],["RangeError: Maximum call stack size exceeded","استدعاء ذاتي بلا حالة توقف صحيحة."],["NaN","عملية حسابية على undefined أو على نص ليس رقمًا."],["Unhandled promise rejection","Promise فشل ولم يلتقطه أحد. أضف catch أو try/catch حول await."]];
-function kit(){sheet(`<h3>حقيبة المنقّح</h3><p>ست خطوات تصلح أي خطأ تقريبًا:</p>`+STEPS.map((t,i)=>`<div class="st"><i>${ar(i+1)}</i><div>${t}</div></div>`).join("")+`<h3 style="margin-top:16px">قاموس رسائل الأخطاء</h3>`+ERRS.map(e=>`<div class="kb"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("")+`<button class="btn main" id="no" style="width:100%;margin-top:8px">حسنًا</button>`);$("sheet").scrollTop=0}
-/* ===== Events ===== */
-document.addEventListener("click",e=>{
-  const g=s=>e.target.closest(s);let x;
-  if(g("#menu")){drawer();drOpen(true)}
-  else if(g("#scrim")){drOpen(false);sheetClose()}
-  else if(x=g("[data-t]")){tab=x.dataset.t;render()}
-  else if(x=g("[data-fl]")){filt=x.dataset.fl;const st=$("view").scrollTop;home();$("view").scrollTop=st}
-  else if(g("[data-kit]"))kit();
-  else if(x=g("[data-tr]")){trv=x.dataset.tr;drawTr();$("trB").scrollTop=0}
-  else if(x=g(".opt")){if(!x.disabled){sel=+x.dataset.o;document.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel","bad"));x.classList.add("sel")}}
-  else if(g("#trBack")){if(trv){trv=null;drawTr()}else history.back()}
-  else if(x=g("[data-c]"))open(x.dataset.c,x.dataset.tk);
-  else if(x=g("[data-s]")){S.set[x.dataset.s]=!S.set[x.dataset.s];save();sett()}
-  else if(x=g("[data-f]")){S.set.fs=Math.min(20,Math.max(11,S.set.fs+ +x.dataset.f));document.documentElement.style.setProperty("--fs",S.set.fs+"px");save();sett()}
-  else if(g("[data-reset]"))sheet(`<h3>مسح كل التقدم؟</h3><p>سيتم حذف النقاط والإنجازات والإحصائيات نهائيًا ولا يمكن التراجع.</p><div class="bar2" style="padding:0;border:0;background:none"><button class="btn" id="no">إلغاء</button><button class="btn main" id="yes" style="background:var(--bad);color:#fff">مسح التقدم</button></div>`);
-  else if(g("#no"))sheetClose();
-  else if(g("#yes")){localStorage.removeItem(K);S={solved:{},att:0,ok:0,days:{},xp:0,unl:[],set:S.set};save();sheetClose();render();toast("تم مسح التقدم")}
-  else if(x=g("[data-go]")){drOpen(false);if(x.dataset.go==="home"){tab="home";render()}else if(x.dataset.go==="kit")kit();else if(x.dataset.go==="tracks"){trv=null;drawTr();trOpen()}else sheet(`<h3>عن Debug Nile</h3><p>هدف التطبيق أن تصبح قادرًا على التعامل مع معظم المشاكل والأخطاء البرمجية بسهولة بإذن الله. يعطيك شيفرة فيها خطأ وعليك اكتشافه وإصلاحه. كل حل يُختبر فعليًا بحالات اختبار حتى تتأكد أن الإصلاح صحيح.</p><p>الإصدار ١٫٦٫٠</p><p>تطوير: علوش</p>`)}
-  else if(x=g("[data-app]")){const m=MORE[x.dataset.app];m.u?window.open(m.u,"_blank"):toast("الرابط قريبًا")}
-  else if(g("#chBack"))history.back();
-  else if(g("#revBtn"))reveal();
-  else if(g("#hintBtn")){hinted=true;showHint()}
-  else if(g("[data-priv]")){try{Ads.showPrivacyOptions()}catch(e){}}
-  else if(g("#runBtn"))run();
-});
-window.addEventListener("popstate",()=>{if($("sheet").classList.contains("on"))sheetClose();else if($("dr").classList.contains("on"))drOpen(false);else if($("ch").classList.contains("open"))closeCh();else if($("tr").classList.contains("open")){if(trv){trv=null;drawTr();history.pushState({t:1},"")}else closeTr()}});
-$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2;paint()}});
-$("code").addEventListener("input",paint);
-$("code").addEventListener("scroll",()=>{$("hl").scrollTop=$("code").scrollTop;$("hl").scrollLeft=$("code").scrollLeft});
-/* swipe from right edge to open drawer */
-let sx=null;document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=(innerWidth-t.clientX<22)?t.clientX:null},{passive:true});
-document.addEventListener("touchmove",e=>{if(sx!==null&&sx-e.touches[0].clientX>50){sx=null;drawer();drOpen(true)}},{passive:true});
-document.documentElement.style.setProperty("--fs",S.set.fs+"px");
-render();
-try{window.Ads&&Ads.init().then(r=>{window.__priv=!!(r&&r.privacyOptionsRequired);if(tab==="set")sett()})}catch(e){}
-</script>
+<script src="premium.config.js"></script>
+<script src="js/premium.js"></script>
+<script src="js/sandbox.js"></script>
+<script src="js/data.js"></script>
+<script src="js/content-plus.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

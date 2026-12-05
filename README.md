@@ -22,6 +22,23 @@ gh run download -n app-debug-apk
 أضف الأسرار الأربعة (KEYSTORE_BASE64 وKEYSTORE_PASSWORD وKEY_ALIAS وKEY_PASSWORD) ثم ادفع وسمًا:
 `git tag v1.0.0 && git push --tags` — ستجد الملفات الموقّعة في Releases وفي artifact باسم `app-release-signed`.
 
+## الإصدار ٢ — ما الجديد
+- تصميم وهوية جديدة بالكامل (`www/css/app.css`) مع حركات وانتقالات، وتلوين شيفرة محسّن (أقواس ملونة، فئات، خصائص) وأرقام أسطر وإكمال تلقائي للأقواس وشريط رموز.
+- **تشغيل آمن:** شيفرة المستخدم تعمل داخل Web Worker معزول بلا شبكة ويُقتل بعد ٤ ثوانٍ (الحلقات اللانهائية لا تجمّد التطبيق) + سياسة CSP صارمة.
+- ٩٦ تحديًا (٧٤ JavaScript و٢٢ بايثون)، ١٢ مسارًا، ١٦ درسًا في الأكاديمية، ٤ اختبارات بشهادات.
+- **Pro:** محلل أخطاء (٣٣ نمطًا لـ JS وبايثون وأندرويد)، مراجعة شيفرة آلية، مراجعة الأخطاء بالتكرار المتباعد، مسارات ودروس متقدمة، بدون إعلانات.
+- `npm run verify` يتحقق أن كل خطأ يفشل وأن كل حل ينجح (يعمل أيضًا في CI).
+
+### هيكل الملفات
+`www/js/data.js` (المحتوى الأصلي) • `www/js/content-plus.js` (المحتوى الجديد والدروس والاختبارات وقواعد المحلل) • `www/js/sandbox.js` • `www/js/premium.js` • `www/js/highlight.js` • `www/js/app.js`
+
+## الاشتراك (Google Play Billing)
+- يستخدم `cordova-plugin-purchase` (يُضاف تلقائيًا عبر `npx cap sync`).
+- في Play Console → Monetize → Subscriptions أنشئ اشتراكًا بالمعرّف `debugnile_pro` مع خطتين أساسيتين (شهرية وسنوية، ويمكن إضافة تجربة مجانية).
+- الإعدادات في `www/premium.config.js`. لا تنشر `devUnlock: true` أبدًا.
+- المشتريات تعمل فقط في نسخة موقّعة مثبتة من Play (مسار اختبار داخلي على الأقل) وبحساب مضاف كمختبر ترخيص.
+- للحماية القوية من التلاعب أضف خادم تحقق في `validatorUrl` (مثل Iaptic أو خادمك).
+
 ## ملاحظات
 - معرّف التطبيق: `com.kairosapp.debugnile` (يتغيّر في `capacitor.config.json` قبل أول نشر فقط).
 - مجلد `android/` يُنشأ داخل CI تلقائيًا (`npx cap add android`).

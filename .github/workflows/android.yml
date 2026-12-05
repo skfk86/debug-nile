@@ -30,6 +30,9 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Verify challenge content (bug fails, fix passes)
+        run: node scripts/verify_content.js
+
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
