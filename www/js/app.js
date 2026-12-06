@@ -11,7 +11,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const I = {
   home:"M4 11l8-7 8 7v9H4z", learn:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7",
   pro:"M3 8l4 4 5-7 5 7 4-4-2 11H5z", me:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
-  check:"M5 13l4 4L19 7", chev:"M15 6l-6 6 6 6", code:"M8 6l-5 6 5 6M16 6l5 6-5 6", lock:"M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",
+  check:"M5 13l4 4L19 7", clip:"M9 4h6v3H9zM8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2", chev:"M15 6l-6 6 6 6", code:"M8 6l-5 6 5 6M16 6l5 6-5 6", lock:"M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",
   bug:"M8 8a4 4 0 0 1 8 0v2H8zM6 10h12v5a6 6 0 0 1-12 0zM12 10v11M3 13h3M18 13h3M4 7l3 2M20 7l-3 2M4 20l3-2M20 20l-3-2",
   scan:"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10",
   review:"M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 8v4l3 2", exam:"M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
@@ -53,7 +53,7 @@ const AC = [
 
 /* ===================== State ===================== */
 const K = "debugnile.v1";
-const DEF = () => ({ v:2, solved:{}, att:0, ok:0, days:{}, xp:0, unl:[], set:{fs:14,hap:true,snd:true,keys:true}, mist:{}, lessons:{}, exams:{}, an:{} });
+const DEF = () => ({ v:2, solved:{}, att:0, ok:0, days:{}, xp:0, unl:[], set:{fs:14,hap:true,snd:true,keys:true}, mist:{}, lessons:{}, exams:{}, an:{}, anHist:[] });
 function loadState() {
   let s;
   try { s = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { s = null; }
@@ -64,7 +64,7 @@ function loadState() {
   return {
     v:2, solved:obj(s.solved), att:num(s.att), ok:num(s.ok), days:obj(s.days), xp:num(s.xp),
     unl:Array.isArray(s.unl) ? s.unl.filter(x => typeof x === "string") : [],
-    set:Object.assign(d.set, obj(s.set)), mist:obj(s.mist), lessons:obj(s.lessons), exams:obj(s.exams), an:obj(s.an)
+    set:Object.assign(d.set, obj(s.set)), mist:obj(s.mist), lessons:obj(s.lessons), exams:obj(s.exams), an:obj(s.an), anHist:Array.isArray(s.anHist) ? s.anHist.filter(h => h && typeof h.x === "string").slice(0, 10) : []
   };
 }
 let S = loadState();
@@ -152,7 +152,8 @@ function dailyPick() {
   return pool[h % pool.length];
 }
 function nextUn(track) {
-  if (track) { const t = TRACKS.find(x => x.id === track); return t.ids.map(byId).find(c => c && !S.solved[c.id] && !locked(c)) || null; }
+  if (track === "__review") { const d = dueList().find(x => x.c.id !== (cur && cur.id)); return d ? d.c : null; }
+  if (track) { const t = TRACKS.find(x => x.id === track); if (!t) return null; return t.ids.map(byId).find(c => c && !S.solved[c.id] && !locked(c)) || null; }
   return ALL.find(c => !S.solved[c.id] && !locked(c) && c.lang !== "py") || ALL.find(c => !S.solved[c.id] && !locked(c)) || null;
 }
 
@@ -195,19 +196,21 @@ function learn() {
 }
 
 function proTab() {
-  const p = pro();
+  const p = pro(), due = dueList().length, best = Math.max(0, ...Object.values(S.exams).map(e => e.best || 0)), anN = (S.anHist || []).length;
   let h = `<div class="stagger">`;
-  if (!p) h += `<div class="hero" style="background:linear-gradient(150deg,#241A45,#111A2E);border-color:#A78BFA55"><div class="info"><span class="rank" style="color:var(--pro);background:#A78BFA1A;border-color:#A78BFA44">${ico(I.pro)} Debug Nile Pro</span><div class="lvl">كن محترف التنقيح</div><div class="xp">محلل أخطاء ذكي، مراجعة شيفرة، اختبارات بشهادات، ٤ مسارات متقدمة، ١١ درسًا احترافيًا، وبدون إعلانات.</div><button class="btn prob" data-paywall style="width:100%;margin-top:14px">اكتشف Pro</button></div></div>`;
-  else h += `<div class="hero" style="background:linear-gradient(150deg,#241A45,#111A2E);border-color:#A78BFA55"><div class="info"><span class="rank" style="color:var(--pro);background:#A78BFA1A;border-color:#A78BFA44">${ico(I.check)} أنت مشترك في Pro</span><div class="lvl">كل الأدوات مفتوحة</div><div class="xp">شكرًا لدعمك تطوير Debug Nile.</div></div></div>`;
-  const tools = [
-    ["analyzer", I.scan, "pro", "محلل الأخطاء", "الصق أي رسالة خطأ أو Traceback من JS أو بايثون أو أندرويد، واحصل على السبب وخطوات الحل ومثال.", !p ? `٣ تحليلات مجانية يوميًا` : ""],
-    ["lint", I.bug, "gold", "مراجعة الشيفرة", "الصق شيفرة جافاسكربت ليُفحص بناؤها ويُكشف أكثر من ٢٠ نمطًا خطيرًا أو خاطئًا.", ""],
-    ["review", I.review, "bad", "مراجعة أخطائي", "التحديات التي تعثرت فيها تعود لك بتكرار متباعد حتى تتقنها.", ""],
-    ["exams", I.exam, "", "الاختبارات والشهادات", "اختبارات مؤقتة بأسئلة عشوائية لقياس مستواك الحقيقي.", ""]
+  h += `<div class="phero ${p ? "on" : ""}"><div class="pglow"></div><div class="crown sm">${ico(I.pro)}</div>
+    <span class="rank pr">${p ? ico(I.check) + " اشتراكك فعّال" : "Debug Nile Pro"}</span>
+    <h3>${p ? "كل أدوات المحترفين بين يديك" : "أدوات تجعلك عبقريًا في حل الأخطاء"}</h3>
+    <div class="pgrid">${[[I.scan, "تحليل غير محدود"], [I.bug, "مراجعة الشيفرة"], [I.review, "تكرار متباعد"], [I.exam, "شهادات"], [I.map, "٤ مسارات متقدمة"], [I.learn, "١١ درسًا احترافيًا"]].map(f => `<div>${ico(f[0])}<span>${f[1]}</span></div>`).join("")}</div>
+    ${p ? `<button class="btn sm ghost" data-manage>إدارة الاشتراك</button>` : `<button class="btn prob" data-paywall style="width:100%">اشترك في Pro</button><small class="muted" style="display:block;text-align:center;margin-top:8px">بدون إعلانات • ألغِ متى شئت</small>`}</div>`;
+  const tiles = [
+    ["analyzer", I.scan, "v", "محلل الأخطاء", "الصق أي رسالة خطأ واحصل على السبب ومكانه وخطوات الحل.", p ? (anN ? ar(anN) + " تحليلات سابقة" : "غير محدود") : `مجانًا: ${ar(Math.max(0, 3 - analyzerUsedToday()))} من ٣ اليوم`, false],
+    ["lint", I.bug, "g", "مراجعة الشيفرة", `فحص البناء و${ar(ProTools.LINT.length)} قاعدة للأخطاء والثغرات.`, "درجة جودة فورية", !p],
+    ["review", I.review, "r", "مراجعة أخطائي", "ما أخطأت فيه يعود إليك حتى تتقنه.", due ? ar(due) + " مستحقة الآن" : "لا شيء مستحق", !p],
+    ["exams", I.exam, "b", "الاختبارات", "اختبارات مؤقتة بأسئلة متغيرة وشهادات.", best ? "أفضل نتيجة " + ar(best) + "٪" : ar(P.EXAMS.length) + " اختبارات", false]
   ];
-  h += tools.map(t => `<button class="card ${(!p && t[0] !== "exams" && t[0] !== "analyzer") ? "locked" : ""}" data-tool="${t[0]}"><div class="ico ${t[2]}">${ico(t[1])}</div><div class="t"><b>${t[3]}</b><small>${t[4]}${t[5] ? "<br>" + t[5] : ""}</small></div>${ico(I.chev)}</button>`).join("");
+  h += `<h2>الأدوات</h2><div class="ptiles">` + tiles.map(t => `<button class="ptile ${t[2]} ${t[6] ? "lk" : ""}" data-tool="${t[0]}"><div class="tbi">${ico(t[1])}</div>${t[6] ? `<span class="plk">${ico(I.lock)}PRO</span>` : ""}<b>${t[3]}</b><small>${t[4]}</small><span class="pmeta">${t[5]}</span></button>`).join("") + `</div>`;
   h += `</div>`;
-  if (p) h += `<button class="set" data-manage><div class="t"><b>إدارة الاشتراك</b><small>عبر Google Play</small></div>${ico(I.chev)}</button>`;
   $("view").innerHTML = `<div class="page">${h}</div>`;
 }
 
@@ -394,121 +397,118 @@ function openTrack(id) {
   openTool(t.t, () => `<p class="sub" style="margin:4px 0 14px">${t.d}</p><div class="stagger">` + t.ids.map((cid, i) => chCard(byId(cid), i + 1, t.id)).join("") + `</div>`);
 }
 
+/* ---- Shared tool chrome ---- */
+function banner(icon, cls, title, sub, chips) {
+  return `<div class="tban ${cls}"><div class="tbi">${ico(icon)}</div><div class="tbt"><b>${title}</b><small>${sub}</small>${chips ? `<div class="chipl">${chips.map(c => `<span>${c}</span>`).join("")}</div>` : ""}</div></div>`;
+}
+async function pasteInto(id) {
+  try { const t = await navigator.clipboard.readText(); if (t) { $(id).value = t; $(id).dispatchEvent(new Event("input")); return; } } catch (e) {}
+  toast("الصق يدويًا: اضغط مطولًا داخل المربع");
+}
+function copyText(t) {
+  (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("تم النسخ"), () => {
+    const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); toast("تم النسخ"); } catch (e) {} a.remove(); });
+}
+
 /* ---- Error analyzer ---- */
-let lastAnalysis = "";
+let lastAnalysis = "", lastFix = "";
+const SAMPLES = [
+  ["React", "Uncaught TypeError: Cannot read properties of undefined (reading 'map')\n    at ProductList (src/ProductList.jsx:18:22)\n    at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:16305:18)"],
+  ["Python", "Traceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    total = calc(items)\n  File \"main.py\", line 7, in calc\n    return sum(i['price'] for i in items) / len(items)\nZeroDivisionError: division by zero"],
+  ["Node", "Error: Cannot find module 'express'\nRequire stack:\n- /app/server.js"],
+  ["Android", "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String User.getName()' on a null object reference\n\tat com.app.ProfileActivity.onCreate(ProfileActivity.java:42)"],
+  ["fetch", "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"]
+];
 function analyzerUsedToday() { return S.an[today()] || 0; }
 function openAnalyzer() {
-  openTool("محلل الأخطاء", () => `<p class="sub" style="margin:4px 0 12px">الصق رسالة الخطأ كاملة مع مسار الاستدعاء (Stack trace / Traceback). يعمل التحليل على جهازك دون إرسال شيفرتك لأي خادم.</p>
-   <textarea class="ta" id="anIn" placeholder="TypeError: Cannot read properties of undefined (reading 'map')&#10;    at render (App.js:24:18)">${esc(lastAnalysis)}</textarea>
-   <div style="display:flex;gap:10px;margin-top:10px"><button class="btn main" id="anGo">${ico(I.scan)} حلّل الخطأ</button><button class="btn sm" id="anEx">مثال</button></div>
-   ${pro() ? "" : `<p class="fine">متبقٍ اليوم: ${ar(Math.max(0, 3 - analyzerUsedToday()))} من ٣ تحليلات مجانية. Pro بلا حدود.</p>`}
-   <div id="anOut"></div>`);
+  openTool("محلل الأخطاء", () => {
+    const left = Math.max(0, 3 - analyzerUsedToday()), hist = (S.anHist || []).slice(0, 5);
+    return banner(I.scan, "v", "الصق الخطأ، واحصل على التشخيص", "يعمل على جهازك فقط، ولا تُرسل شيفرتك لأي خادم.", [ar(ProTools.RULES.length) + " نمطًا", "JS • TS • Python • Android • Node • SQL • Git"]) +
+    `<div class="tin"><textarea class="ta" id="anIn" placeholder="الصق رسالة الخطأ كاملة مع مسار الاستدعاء (Stack trace / Traceback)…">${esc(lastAnalysis)}</textarea>
+     <div class="tinb"><button class="chipb" id="anPaste">${ico(I.clip)} لصق</button><button class="chipb" id="anClear">مسح</button><span class="muted" id="anCnt" style="margin-inline-start:auto;font-size:12px"></span></div></div>
+     <div class="fl" style="margin-top:10px">${SAMPLES.map((s, i) => `<button data-sample="${i}">مثال: ${s[0]}</button>`).join("")}</div>
+     <button class="btn main" id="anGo" style="width:100%">${ico(I.scan)} حلّل الخطأ</button>
+     ${pro() ? "" : `<div class="quota"><div class="bar"><i style="width:${left / 3 * 100}%"></i></div><span>متبقٍ اليوم ${ar(left)} من ٣ تحليلات مجانية • <button class="lnk" data-paywall style="padding:0">Pro بلا حدود</button></span></div>`}
+     <div id="anOut"></div>
+     ${hist.length ? `<h2>آخر تحليلاتك</h2>${hist.map((h, i) => `<button class="card" data-hist="${i}" style="min-height:58px"><div class="ico pro">${ico(I.review)}</div><div class="t"><b>${esc(h.t)}</b><small class="mono" style="direction:ltr;display:block;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(h.s)}</small></div></button>`).join("")}` : ""}`;
+  });
 }
 function analyze(text) {
-  text = String(text || "").slice(0, 8000);
-  if (!text.trim()) { toast("الصق رسالة الخطأ أولًا"); return; }
-  if (!pro()) { if (analyzerUsedToday() >= 3) return paywall("استنفدت التحليلات المجانية لليوم. Pro يمنحك تحليلات غير محدودة."); S.an = { [today()]:analyzerUsedToday() + 1 }; save(); }
+  text = String(text || "").slice(0, 12000);
+  if (!text.trim()) { toast("الصق رسالة الخطأ أولًا"); $("anIn").focus(); return; }
+  if (!pro()) { if (analyzerUsedToday() >= 3) return paywall("استنفدت التحليلات المجانية لليوم. Pro يمنحك تحليلات غير محدودة."); S.an = { [today()]: analyzerUsedToday() + 1 }; }
   lastAnalysis = text;
-  const hits = [];
-  for (const r of P.ERR_RULES) { const m = text.match(r.re); if (m) hits.push({ r, m, at:m.index }); }
-  hits.sort((a, b) => a.at - b.at);
-  const lang = /Traceback|File ".*", line|\b(?:NameError|KeyError|IndexError|AttributeError)\b/.test(text) ? "Python" : /\bat [\w.$]+\(.*\.(java|kt):\d+\)|Exception in thread|gradle/i.test(text) ? "Java / Android" : "JavaScript";
-  const locs = [];
-  text.replace(/([\w./\\-]+\.(?:m?js|jsx|tsx?|vue|py|java|kt)):(\d+)(?::(\d+))?/g, (_, f, l, c) => { if (locs.length < 4) locs.push(`${f}:${l}${c ? ":" + c : ""}`); });
-  text.replace(/File "([^"]+)", line (\d+)/g, (_, f, l) => { locs.push(`${f}:${l}`); });
+  const r = ProTools.analyze(text), main = r.hits[0];
+  S.anHist = [{ t: main ? main.rule.t : "خطأ غير مصنّف", s: r.summary, x: text }].concat((S.anHist || []).filter(h => h.x !== text)).slice(0, 10); save();
   let h = "";
-  if (!hits.length) {
-    h = `<div class="an"><h4>${ico(I.info)} لم نتعرف على نمط محدد</h4><p>هذه منهجية عامة تنجح مع أي خطأ:</p><ol>${STEPS.map(s => `<li>${s}</li>`).join("")}</ol></div>`;
+  const conf = !main ? 0 : main.gen ? 1 : 2;
+  if (!main) {
+    h = `<div class="an"><div class="anh">${ico(I.info)}<div><b>لم نتعرف على نمط محدد</b><small>${r.lang}</small></div></div><p>هذه المنهجية تنجح مع أي خطأ:</p><ol class="steps">${STEPS.map(s => `<li>${s}</li>`).join("")}</ol></div>`;
   } else {
-    const main = hits[0];
-    h += `<div class="an"><h4>${ico(I.target)} ${main.r.t}</h4><div class="chipl"><span>${lang}</span>${hits.length > 1 ? `<span>${ar(hits.length)} أنماط مكتشفة</span>` : ""}</div>
-      <div class="lbl">السبب المرجّح</div><p>${main.r.cause(main.m)}</p>
-      ${locs.length ? `<div class="lbl">مكان الخطأ (ابدأ من الأعلى، وتجاهل ملفات المكتبات)</div><div class="console" style="margin-top:0">${esc(locs.join("\n"))}</div>` : ""}
-      <div class="lbl">خطوات الحل</div><ol>${main.r.steps.map(s => `<li>${s}</li>`).join("")}</ol>
-      ${main.r.ex ? `<div class="lbl">مثال إصلاح</div><div class="mc hl" style="padding:12px 14px;white-space:pre;margin-top:0">${hl(main.r.ex, main.r.lang === "py")}</div>` : ""}</div>`;
-    hits.slice(1, 3).forEach(x => { h += `<div class="an"><h4>${ico(I.info)} أيضًا: ${x.r.t}</h4><p>${x.r.cause(x.m)}</p><ol>${x.r.steps.slice(0, 2).map(s => `<li>${s}</li>`).join("")}</ol></div>`; });
+    lastFix = main.rule.ex || "";
+    h += `<div class="an main"><div class="anh"><div class="tbi sm">${ico(I.target)}</div><div><b>${main.rule.t}</b><small>${r.lang} • ثقة ${["", "متوسطة", "عالية"][conf]}</small></div></div>
+      <div class="conf"><i style="width:${conf === 2 ? 92 : 60}%"></i></div>
+      <div class="lbl">${ico(I.info)} السبب المرجّح</div><p>${main.rule.cause(main.m)}</p>
+      ${r.firstOwn ? `<div class="lbl">${ico(I.target)} ابدأ من هنا</div><div class="loc"><span class="mono">${esc(r.firstOwn.file)}:${r.firstOwn.line}${r.firstOwn.col ? ":" + r.firstOwn.col : ""}</span>${r.firstOwn.fn ? `<small>داخل <code>${esc(r.firstOwn.fn)}</code></small>` : ""}</div>` : ""}
+      ${r.frames.length > 1 ? `<details class="frames"><summary>مسار الاستدعاء (${ar(r.frames.length)})</summary>${r.frames.map(f => `<div class="${f.lib ? "lib" : "own"}"><span>${f.lib ? "مكتبة" : "شيفرتك"}</span><code>${esc(f.file.split(/[\\/]/).pop())}:${f.line}</code>${f.fn ? `<small>${esc(f.fn)}</small>` : ""}</div>`).join("")}</details>` : ""}
+      <div class="lbl">${ico(I.check)} خطوات الحل</div><ol class="steps">${main.rule.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      ${main.rule.ex ? `<div class="lbl">${ico(I.code)} مثال إصلاح</div><div class="codebox"><button class="copy" id="copyFix">نسخ</button><div class="mc hl" style="padding:12px 14px;white-space:pre;margin:0">${hl(main.rule.ex, main.rule.lang === "py")}</div></div>` : ""}</div>`;
+    r.hits.slice(1, 3).forEach(x => { h += `<details class="an alt"><summary><b>احتمال آخر: ${x.rule.t}</b></summary><p>${x.rule.cause(x.m)}</p><ol class="steps">${x.rule.steps.slice(0, 3).map(s => `<li>${s}</li>`).join("")}</ol></details>`; });
   }
   const rel = relatedChallenges(text);
-  if (rel.length) h += `<h2>تدرّب على هذا النوع</h2>` + rel.map(c => chCard(c, ALL.indexOf(c) + 1)).join("");
-  $("anOut").innerHTML = h;
-  setTimeout(() => $("anOut").scrollIntoView({ behavior:"smooth", block:"start" }), 60);
+  if (rel.length) h += `<h2>${ico(I.bug)} تدرّب على هذا النوع</h2>` + rel.map(c => chCard(c, ALL.indexOf(c) + 1)).join("");
+  $("anOut").innerHTML = h; beep(1);
+  setTimeout(() => $("anOut").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
 }
 function relatedChallenges(text) {
-  const t = text.toLowerCase(), keys = [["undefined", "قراءة الأخطاء"], ["is not a function", "قراءة الأخطاء"], ["nan", "أرقام"], ["promise", "غير متزامن"], ["await", "غير متزامن"], ["json", "قراءة الأخطاء"], ["call stack", "حلقات"], ["regex", "تعبيرات نمطية"], ["traceback", "بايثون"], ["keyerror", "بايثون"]];
+  const t = text.toLowerCase(), keys = [["undefined", "قراءة الأخطاء"], ["null", "قراءة الأخطاء"], ["is not a function", "قراءة الأخطاء"], ["nan", "أرقام"], ["promise", "غير متزامن"], ["await", "غير متزامن"], ["json", "قراءة الأخطاء"], ["call stack", "حلقات"], ["regex", "تعبيرات نمطية"], ["traceback", "بايثون"], ["error:", "منطق"], ["cors", "أمان"], ["inject", "أمان"]];
   const cats = new Set(keys.filter(k => t.includes(k[0])).map(k => k[1]));
   return ALL.filter(c => cats.has(c.cat) && !S.solved[c.id] && !locked(c)).slice(0, 3);
 }
 
-/* ---- Static code review (lint) ---- */
-const LINT = [
-  [/for\s*\([^;]*;\s*\w+\s*<=\s*[\w.]+\.length/, "فرق بواحد في الحلقة", "<code>&lt;= arr.length</code> يقرأ عنصرًا بعد النهاية (undefined). استخدم <code>&lt;</code>.", "bad"],
-  [/[^=!]==[^=]/, "مقارنة غير صارمة ==", "<code>==</code> يحوّل الأنواع ضمنيًا (<code>0 == ''</code> صحيح!). استخدم <code>===</code>.", "warn"],
-  [/!=[^=]/, "مقارنة غير صارمة !=", "استخدم <code>!==</code> بدلًا منها.", "warn"],
-  [/\bvar\s/, "استخدام var", "<code>var</code> نطاقه الدالة ويُرفع، ويسبب أخطاء الإغلاق في الحلقات. استخدم <code>let</code>/<code>const</code>.", "warn"],
-  [/\.map\(\s*parseInt\s*\)/, "map(parseInt)", "map تمرر الفهرس كأساس لـ parseInt. اكتب <code>map(s => parseInt(s, 10))</code>.", "bad"],
-  [/parseInt\(\s*[^,()]+\)/, "parseInt بلا أساس", "حدد الأساس دائمًا: <code>parseInt(s, 10)</code>.", "info"],
-  [/\.sort\(\s*\)/, "sort بلا دالة مقارنة", "الترتيب الافتراضي نصي: <code>[10, 9, 1].sort()</code> يعطي <code>[1, 10, 9]</code>. للأرقام: <code>sort((a, b) =&gt; a - b)</code>.", "bad"],
-  [/\.forEach\(\s*async/, "async داخل forEach", "forEach لا ينتظر الوعود. استخدم <code>for...of</code> مع await أو <code>Promise.all</code>.", "bad"],
-  [/\binnerHTML\s*=/, "innerHTML (خطر XSS)", "إن احتوت القيمة على مدخل مستخدم فهذه ثغرة حقن. استخدم <code>textContent</code>.", "bad"],
-  [/\beval\s*\(|new Function\s*\(/, "eval / new Function", "تنفيذ نص كشيفرة خطير أمنيًا وبطيء. غالبًا يوجد بديل آمن مثل <code>JSON.parse</code>.", "bad"],
-  [/document\.write\s*\(/, "document.write", "قديم ويمحو الصفحة إن استُدعي بعد التحميل.", "warn"],
-  [/(^|[^.\w])fetch\([^)]*\)\s*\.then\(\s*\w+\s*=>\s*\w+\.json\(\)\s*\)/, "fetch بلا فحص res.ok", "fetch لا ترفض عند 404/500. افحص <code>res.ok</code> قبل <code>json()</code>.", "warn"],
-  [/(^|[^\w.])(?:const|let)\s+\w+\s*=\s*fetch\(/, "نسيان await مع fetch", "المتغير سيكون وعدًا لا استجابة. أضف <code>await</code>.", "bad"],
-  [/catch\s*\(\s*\w*\s*\)\s*\{\s*\}/, "catch فارغ", "ابتلاع الأخطاء بصمت يحوّلها إلى ألغاز. سجّل الخطأ على الأقل.", "warn"],
-  [/\|\|\s*0\b|\|\|\s*(?:''|"")/, "|| مع قيمة افتراضية", "<code>||</code> يستبدل 0 و'' أيضًا. إن كانت قيمًا صالحة استخدم <code>??</code>.", "info"],
-  [/\.reduce\(\s*\([^)]*\)\s*=>[^,]*\)\s*(;|$)/m, "reduce بلا قيمة ابتدائية", "يرمي TypeError على مصفوفة فارغة. أضف القيمة الابتدائية: <code>reduce(fn, 0)</code>.", "warn"],
-  [/new Date\([^)]*\)\.getMonth\(\)\s*(?!\s*\+)/, "getMonth تبدأ من 0", "يناير = 0. تأكد من أنك تتعامل مع ذلك.", "info"],
-  [/\.getYear\(\)/, "getYear قديمة", "استخدم <code>getFullYear()</code>.", "bad"],
-  [/setTimeout\(\s*["'`]/, "setTimeout بنص", "يعمل كـ eval. مرّر دالة.", "bad"],
-  [/0\.1\s*\+\s*0\.2|price|amount|total/i, "حسابات مالية بأرقام عشرية", "الأعداد العشرية تقريبية. للمال استخدم أصغر وحدة (قروش) كأعداد صحيحة أو قرّب في النهاية.", "info"],
-  [/localStorage\.setItem\([^)]*\)(?![^;]*catch)/, "localStorage بلا معالجة", "قد يرمي QuotaExceededError أو يفشل في الوضع الخاص. غلّفه بـ try/catch.", "info"],
-  [/(?:api[_-]?key|secret|token|password)\s*[:=]\s*["'][^"']{8,}["']/i, "سر مكتوب في الشيفرة", "مفاتيح API وكلمات المرور في شيفرة العميل يمكن لأي أحد قراءتها. انقلها للخادم.", "bad"],
-  [/while\s*\(\s*true\s*\)/, "while(true)", "تأكد من وجود break يُبلغ دائمًا، وإلا ستتجمد الصفحة.", "warn"],
-  [/console\.log\(/, "console.log متروك", "احذف الطباعة التشخيصية قبل النشر.", "info"]
-];
+/* ---- Static code review ---- */
 let lastLint = "";
+const LINT_SAMPLE = "var total = 0\nfor (var i = 0; i <= items.length; i++) {\n  if (items[i].price == '0') continue\n  total += items[i].price\n}\nel.innerHTML = 'Hi ' + name\nconst nums = ['1', '2'].map(parseInt)\nconst apiKey = 'sk_live_4f9a8b7c6d'\nitems.forEach(async (it) => { await save(it) })";
 function openLint() {
   if (!pro()) return paywall("مراجعة الشيفرة الآلية ميزة في Pro.");
-  openTool("مراجعة الشيفرة", () => `<p class="sub" style="margin:4px 0 12px">الصق شيفرة جافاسكربت: نتحقق من صحة البناء ونكشف الأنماط الخطيرة والأخطاء الشائعة. الفحص على جهازك فقط، والشيفرة لا تُنفّذ.</p>
-   <textarea class="ta" id="lintIn" style="min-height:200px" placeholder="function total(items) {\n  ...\n}">${esc(lastLint)}</textarea>
-   <button class="btn main" id="lintGo" style="width:100%;margin-top:10px">${ico(I.bug)} افحص الشيفرة</button><div id="lintOut"></div>`);
+  openTool("مراجعة الشيفرة", () => banner(I.bug, "g", "مراجعة كما يفعلها مهندس خبير", "فحص البناء، توازن الأقواس، و" + ar(ProTools.LINT.length) + " قاعدة للأخطاء والثغرات. الشيفرة لا تُنفّذ.", ["JavaScript / TypeScript"]) +
+   `<div class="tin"><textarea class="ta code" id="lintIn" style="min-height:220px" placeholder="الصق شيفرة جافاسكربت هنا…">${esc(lastLint)}</textarea>
+    <div class="tinb"><button class="chipb" id="lintPaste">${ico(I.clip)} لصق</button><button class="chipb" id="lintSample">مثال</button><button class="chipb" id="lintClear">مسح</button><span class="muted" id="lintCnt" style="margin-inline-start:auto;font-size:12px"></span></div></div>
+   <button class="btn main" id="lintGo" style="width:100%;margin-top:12px">${ico(I.bug)} افحص الشيفرة</button><div id="lintOut"></div>`);
 }
 function lint(code) {
-  code = String(code || "").slice(0, 30000); lastLint = code;
+  code = String(code || ""); lastLint = code;
   if (!code.trim()) return toast("الصق الشيفرة أولًا");
-  const out = [];
-  try { new Function(code); } // parse only — never invoked
-  catch (e) {
-    let msg = e.message;
-    try { new Function("return async function(){" + code + "\n}"); msg = null; } catch (e2) {}
-    if (msg) out.push(`<div class="an" style="border-color:#FF5D6C55"><h4>${ico(I.warn)} خطأ صياغة يمنع التشغيل</h4><div class="console" style="margin-top:0">${esc(e.name + ": " + msg)}</div><p class="fine">ابحث في السطر المذكور والسطر الذي قبله عن قوس أو فاصلة أو علامة اقتباس.</p></div>`);
-  }
-  const lines = code.split("\n"), found = [];
-  for (const [re, t, d, lv] of LINT) {
-    const at = lines.map((l, i) => re.test(l) ? i + 1 : 0).filter(Boolean);
-    if (at.length) found.push({ t, d, lv, at });
-  }
-  const order = { bad:0, warn:1, info:2 }; found.sort((a, b) => order[a.lv] - order[b.lv]);
-  const col = { bad:"var(--bad)", warn:"var(--gold)", info:"var(--nile)" }, lbl = { bad:"خطأ محتمل", warn:"تحذير", info:"ملاحظة" };
-  const score = Math.max(0, 100 - found.reduce((s, f) => s + (f.lv === "bad" ? 15 : f.lv === "warn" ? 7 : 2), 0) - (out.length ? 40 : 0));
-  out.unshift(`<div class="an" style="text-align:center"><div class="score" style="padding:6px"><div class="big">${ar(score)}</div><div class="muted">درجة جودة الشيفرة</div></div><div class="chipl" style="justify-content:center"><span>${ar(found.filter(f => f.lv === "bad").length)} أخطاء محتملة</span><span>${ar(found.filter(f => f.lv === "warn").length)} تحذيرات</span><span>${ar(found.filter(f => f.lv === "info").length)} ملاحظات</span></div></div>`);
-  found.forEach(f => out.push(`<div class="an"><h4><span style="width:8px;height:8px;border-radius:50%;background:${col[f.lv]}"></span>${f.t}</h4><div class="chipl" style="margin:0 0 6px"><span style="color:${col[f.lv]}">${lbl[f.lv]}</span><span>السطر ${ar(f.at.slice(0, 5).join("، "))}</span></div><p>${f.d}</p></div>`));
-  if (!found.length && out.length === 1) out.push(`<div class="empty">${ico(I.check)}<br>لم نجد أنماطًا معروفة. هذا لا يضمن خلوّ الشيفرة من الأخطاء المنطقية: اختبرها بالحالات الحدية.</div>`);
-  $("lintOut").innerHTML = out.join("");
-  setTimeout(() => $("lintOut").scrollIntoView({ behavior:"smooth", block:"start" }), 60);
+  const r = ProTools.lint(code), out = [];
+  const C = 2 * Math.PI * 34, col = r.score >= 85 ? "var(--ok)" : r.score >= 60 ? "var(--gold)" : "var(--bad)";
+  const grade = r.score >= 90 ? "ممتازة" : r.score >= 75 ? "جيدة" : r.score >= 50 ? "تحتاج تحسينًا" : "خطرة";
+  out.push(`<div class="an gauge"><div class="ring sm"><svg viewBox="0 0 80 80"><circle class="bgc" cx="40" cy="40" r="34"/><circle id="lintRing" cx="40" cy="40" r="34" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)"/></svg><div class="in"><b id="lintScore" style="color:${col}">٠</b></div></div>
+    <div style="flex:1"><b style="font-size:17px">جودة ${grade}</b><small class="muted" style="display:block;margin:2px 0 8px">${ar(r.stats.lines)} سطرًا</small>
+    <div class="sev"><span class="b">${ar(r.stats.bad)} خطأ</span><span class="w">${ar(r.stats.warn)} تحذير</span><span class="i">${ar(r.stats.info)} ملاحظة</span></div></div></div>`);
+  if (r.syntax || r.brackets) out.push(`<div class="an issue bad"><div class="anh">${ico(I.warn)}<div><b>الشيفرة لن تعمل: خطأ صياغة</b><small>يجب إصلاحه أولًا</small></div></div>${r.brackets ? `<p>${r.brackets.msg}</p>` : ""}${r.syntax ? `<div class="console" style="margin-top:6px">${esc(r.syntax)}</div>` : ""}</div>`);
+  const lines = code.split("\n"), lbl = { bad: "خطأ", warn: "تحذير", info: "ملاحظة" };
+  r.issues.forEach((f, k) => out.push(`<details class="an issue ${f.lv}" ${k < 3 ? "open" : ""}><summary><span class="sv">${lbl[f.lv]}</span><b>${f.t}</b><small>السطر ${ar(f.lines.slice(0, 4).join("، "))}${f.lines.length > 4 ? "…" : ""}</small></summary><p>${f.d}</p>
+    <div class="snip">${f.lines.slice(0, 2).map(n => `<div><i>${n}</i><span class="hl">${hl(lines[n - 1].trim().slice(0, 90))}</span></div>`).join("")}</div></details>`));
+  if (!r.issues.length && !r.syntax && !r.brackets) out.push(`<div class="empty">${ico(I.check)}<br><b>لم نجد أنماطًا خطيرة</b><br>هذا لا يضمن خلوّها من الأخطاء المنطقية: اختبرها بالحالات الحدية (فارغ، صفر، سالب، null).</div>`);
+  $("lintOut").innerHTML = out.join(""); beep(r.score >= 75);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const g = $("lintRing"); if (g) g.style.strokeDashoffset = C * (1 - r.score / 100); countUp($("lintScore"), r.score); }));
+  setTimeout(() => $("lintOut").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
 }
 
 /* ---- Mistakes review (spaced repetition) ---- */
+function dueList() { return Object.entries(S.mist).map(([id, m]) => ({ c: byId(id), m })).filter(x => x.c && !locked(x.c)).filter(x => !x.m.fixed || (x.m.due && x.m.due <= Date.now())).sort((a, b) => b.m.n - a.m.n); }
 function openReview() {
   if (!pro()) return paywall("مراجعة أخطائك بالتكرار المتباعد ميزة في Pro.");
   openTool("مراجعة أخطائي", () => {
-    const list = Object.entries(S.mist).map(([id, m]) => ({ c:byId(id), m })).filter(x => x.c);
-    const due = list.filter(x => !x.m.fixed || (x.m.due && x.m.due <= Date.now())).sort((a, b) => b.m.n - a.m.n);
-    const later = list.filter(x => !due.includes(x));
-    if (!list.length) return `<div class="empty">${ico(I.check)}<br>لا أخطاء مسجّلة بعد. كل تحدٍّ تتعثر فيه سيظهر هنا لتعيد حله حتى تتقنه.</div>`;
-    let h = `<p class="sub" style="margin:4px 0 6px">نعيد عليك ما أخطأت فيه بفواصل متزايدة (يوم، ٣ أيام، أسبوع، ٣ أسابيع) — أسرع طريق لترسيخ الفهم.</p>`;
-    h += `<h2>للمراجعة الآن <small>${ar(due.length)}</small></h2>` + (due.length ? due.map(x => `<button class="card" data-c="${x.c.id}"><div class="ico bad">${ar(x.m.n)}×</div><div class="t"><b>${x.c.title}</b><small>${x.c.cat} • ${x.m.fixed ? "حان موعد المراجعة" : "لم يُحل بعد"}</small></div><div class="diff">${diff(x.c.d)}</div></button>`).join("") : `<p class="muted">أحسنت! لا شيء مستحق الآن.</p>`);
-    if (later.length) h += `<h2>تم إتقانها مؤقتًا <small>${ar(later.length)}</small></h2>` + later.map(x => `<button class="card" data-c="${x.c.id}"><div class="ico done">${ico(I.check)}</div><div class="t"><b>${x.c.title}</b><small>المراجعة بعد ${ar(Math.max(1, Math.ceil((x.m.due - Date.now()) / 864e5)))} يوم</small></div></button>`).join("");
+    const list = Object.entries(S.mist).map(([id, m]) => ({ c: byId(id), m })).filter(x => x.c);
+    const due = dueList(), later = list.filter(x => !due.some(d => d.c.id === x.c.id));
+    const mastered = later.filter(x => (x.m.streak || 0) >= 3).length;
+    let h = banner(I.review, "r", "لا تقع في نفس الخطأ مرتين", "ما أخطأت فيه يعود إليك بعد يوم، ثم ٣ أيام، ثم أسبوع، ثم ٣ أسابيع.") +
+      `<div class="stats3"><div class="stat"><b>${ar(due.length)}</b><small>مستحقة الآن</small></div><div class="stat"><b>${ar(later.length)}</b><small>قيد التثبيت</small></div><div class="stat"><b>${ar(mastered)}</b><small>أتقنتها</small></div></div>`;
+    if (!list.length) return h + `<div class="empty">${ico(I.check)}<br>لا أخطاء مسجّلة بعد. كل تحدٍّ تتعثر فيه سيظهر هنا تلقائيًا.</div>`;
+    if (due.length) h += `<button class="btn main" data-review-start style="width:100%;margin-top:14px">${ico(I.review)} ابدأ جلسة مراجعة (${ar(due.length)})</button>`;
+    h += `<h2>مستحقة الآن <small>${ar(due.length)}</small></h2>` + (due.length ? due.map(x => `<button class="card" data-c="${x.c.id}" data-tk="__review"><div class="ico bad">${ar(x.m.n)}×</div><div class="t"><b>${x.c.title}</b><small>${x.c.cat} • ${x.m.fixed ? "حان موعد المراجعة" : "لم يُحل بعد"}</small></div><div class="diff">${diff(x.c.d)}</div></button>`).join("") : `<p class="muted">أحسنت! لا شيء مستحق الآن.</p>`);
+    if (later.length) h += `<h2>قيد التثبيت <small>${ar(later.length)}</small></h2>` + later.map(x => { const st = Math.min(x.m.streak || 0, 4); return `<button class="card" data-c="${x.c.id}"><div class="ico done">${ico(I.check)}</div><div class="t"><b>${x.c.title}</b><small>المراجعة بعد ${ar(Math.max(1, Math.ceil((x.m.due - Date.now()) / 864e5)))} يوم</small><div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < st ? "f" : ""}"></i>`).join("")}</div></div></button>`; }).join("");
     return h;
   });
 }
@@ -563,7 +563,7 @@ function examNext() {
   const q = exam.qs[exam.i];
   if (!exam.answered) {
     if (exam.picked === null) return toast("اختر إجابة");
-    exam.answered = true; const ok = q.ord[exam.picked] === q.ans; if (ok) exam.score++;
+    exam.answered = true; const ok = q.ord[exam.picked] === q.ans; if (ok) exam.score++; else (exam.wrong = exam.wrong || []).push(q);
     document.querySelectorAll("#exB .opt").forEach((b, i) => { b.disabled = true; b.classList.remove("sel"); if (q.ord[i] === q.ans) b.classList.add("good"); else if (i === exam.picked) b.classList.add("bad"); });
     $("exWhy").innerHTML = `<div class="hint ${ok ? "good" : ""}">${q.why || ""}</div>`; beep(ok); buzz(ok ? 30 : [50, 30, 50]);
     $("exNext").textContent = exam.i + 1 < exam.qs.length ? "السؤال التالي" : "عرض النتيجة";
@@ -581,6 +581,7 @@ function finishExam() {
   $("exProg").style.width = "100%"; $("exBar").style.display = "none";
   $("exB").innerHTML = `<div class="page"><div class="score"><div class="big">${ar(pct)}٪</div><p class="muted">${ar(exam.score)} إجابات صحيحة من ${ar(exam.qs.length)}</p><h3 style="margin-top:10px">${passed ? "نجحت! +٥٠ نقطة" : "لم تصل لدرجة النجاح (" + ar(e.pass) + "٪)"}</h3></div>
    ${passed ? `<div class="cert">${ico(I.star)}<div class="muted" style="position:relative">شهادة إتمام</div><b style="position:relative">${e.t}</b><div class="muted" style="position:relative">Debug Nile • ${new Date().toLocaleDateString("ar")}</div></div>` : `<p class="sub" style="text-align:center">راجع الدروس والمسارات المرتبطة ثم أعد المحاولة: الأسئلة تتغير في كل مرة.</p>`}
+   ${(exam.wrong || []).length ? `<h2>راجع إجاباتك الخاطئة <small>${ar(exam.wrong.length)}</small></h2>` + exam.wrong.map(q => `<details class="an issue bad"><summary><b>${q.title}</b><small>الإجابة: ${strip(q.opts[q.ans]).slice(0, 60)}</small></summary><p>${q.why || ""}</p></details>`).join("") : ""}
    <button class="btn main" id="exAgain" data-exam="${e.id}" style="width:100%;margin-top:16px">${passed ? "اختبار مجددًا" : "إعادة المحاولة"}</button></div>`;
   exam = null;
 }
@@ -669,7 +670,7 @@ function drOpen(o) { $("dr").classList.toggle("on", o); $("scrim").classList.tog
 function sheet(h) { $("sheet").innerHTML = h; $("sheet").classList.add("on"); $("scrim").classList.add("on"); $("sheet").scrollTop = 0; }
 function sheetClose() { $("sheet").classList.remove("on"); if (!$("dr").classList.contains("on")) $("scrim").classList.remove("on"); }
 function kit() { sheet(`<h3>حقيبة المنقّح</h3><p>ست خطوات تصلح أي خطأ تقريبًا:</p>` + STEPS.map((t, i) => `<div class="st"><i>${ar(i + 1)}</i><div>${t}</div></div>`).join("") + `<h3 style="margin-top:18px">قاموس رسائل الأخطاء</h3>` + ERRS.map(e => `<div class="kb"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("") + `<button class="btn main" id="no" style="width:100%;margin-top:8px">حسنًا</button>`); }
-function about() { sheet(`<h3>عن Debug Nile</h3><p>هدف التطبيق أن تصبح قادرًا على التعامل مع معظم المشاكل والأخطاء البرمجية بسهولة بإذن الله. يعطيك شيفرة فيها خطأ وعليك اكتشافه وإصلاحه، وكل حل يُختبر فعليًا بحالات اختبار في بيئة معزولة وآمنة على جهازك.</p><p>${ar(ALL.length)} تحديًا • ${ar(TRACKS.length)} مسارًا • ${ar(P.LESSONS.length)} درسًا • ${ar(P.EXAMS.length)} اختبارات</p><p>الإصدار ٢٫٠٫٠</p><p>تطوير: علوش</p><button class="btn main" id="no" style="width:100%">حسنًا</button>`); }
+function about() { sheet(`<h3>عن Debug Nile</h3><p>هدف التطبيق أن تصبح قادرًا على التعامل مع معظم المشاكل والأخطاء البرمجية بسهولة بإذن الله. يعطيك شيفرة فيها خطأ وعليك اكتشافه وإصلاحه، وكل حل يُختبر فعليًا بحالات اختبار في بيئة معزولة وآمنة على جهازك.</p><p>${ar(ALL.length)} تحديًا • ${ar(TRACKS.length)} مسارًا • ${ar(P.LESSONS.length)} درسًا • ${ar(P.EXAMS.length)} اختبارات</p><p>الإصدار ٢٫١٫٠</p><p>تطوير: علوش</p><button class="btn main" id="no" style="width:100%">حسنًا</button>`); }
 
 /* ===================== Events ===================== */
 document.addEventListener("click", e => {
@@ -689,6 +690,15 @@ document.addEventListener("click", e => {
   else if (g("#exNext")) examNext();
   else if (x = g("[data-tool]")) ({ analyzer:openAnalyzer, lint:openLint, review:openReview, exams:openExams })[x.dataset.tool]();
   else if (g("#anGo")) analyze($("anIn").value);
+  else if (g("#anPaste")) pasteInto("anIn");
+  else if (g("#anClear")) { $("anIn").value = ""; lastAnalysis = ""; $("anOut").innerHTML = ""; countChars("anIn", "anCnt"); }
+  else if (x = g("[data-sample]")) { $("anIn").value = SAMPLES[+x.dataset.sample][1]; countChars("anIn", "anCnt"); }
+  else if (x = g("[data-hist]")) { $("anIn").value = S.anHist[+x.dataset.hist].x; $("toolB").scrollTop = 0; analyze($("anIn").value); }
+  else if (g("#copyFix")) copyText(lastFix);
+  else if (g("#lintPaste")) pasteInto("lintIn");
+  else if (g("#lintSample")) { $("lintIn").value = LINT_SAMPLE; countChars("lintIn", "lintCnt"); }
+  else if (g("#lintClear")) { $("lintIn").value = ""; lastLint = ""; $("lintOut").innerHTML = ""; countChars("lintIn", "lintCnt"); }
+  else if (g("[data-review-start]")) { const d = dueList()[0]; if (d) openCh(d.c.id, "__review"); }
   else if (g("#anEx")) { $("anIn").value = "Uncaught TypeError: Cannot read properties of undefined (reading 'map')\n    at ProductList (ProductList.jsx:18:22)\n    at renderWithHooks (react-dom.development.js:16305:18)"; }
   else if (g("#lintGo")) lint($("lintIn").value);
   else if (x = g(".opt[data-o]")) { if (!x.disabled) { sel = +x.dataset.o; document.querySelectorAll("#opts .opt").forEach(b => b.classList.remove("sel", "bad")); x.classList.add("sel"); } }
@@ -724,6 +734,8 @@ function startExamInPlace(id) {
   exam = { e, qs:buildQuestions(e), i:0, score:0, picked:null, end:Date.now() + e.mins * 60000, answered:false };
   drawQ(); clearInterval(exTimer); exTimer = setInterval(tickExam, 1000); tickExam();
 }
+function countChars(id, out) { const el = $(id), o = $(out); if (el && o) { const v = el.value; o.textContent = v ? ar(v.split("\n").length) + " سطر" : ""; } }
+document.addEventListener("input", e => { if (e.target.id === "anIn") countChars("anIn", "anCnt"); else if (e.target.id === "lintIn") countChars("lintIn", "lintCnt"); });
 const code = $("code");
 code.addEventListener("keydown", onKey);
 code.addEventListener("input", paint);

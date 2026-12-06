@@ -422,8 +422,8 @@ const EXAMS = [
 /* ===================== Error analyzer knowledge base ===================== */
 // Each rule: re (matches pasted error), t (title), cause, steps[], ex (fix example), lang
 const ERR_RULES = [
-{re:/cannot read propert(?:y|ies) of (undefined|null)(?: \(reading '([^']+)'\))?/i,t:"قراءة خاصية من قيمة فارغة",lang:"js",
- cause:m=>`حاولت قراءة <code>${m[2]||"خاصية"}</code> من قيمة هي <code>${m[1]}</code>. المشكلة ليست في <code>${m[2]||"الخاصية"}</code> نفسها، بل في الكائن <b>الذي قبلها</b> في السلسلة.`,
+{re:/cannot read propert(?:y|ies)(?: '([^']+)')? of (undefined|null)(?: \(reading '([^']+)'\))?/i,t:"قراءة خاصية من قيمة فارغة",lang:"js",
+ cause:m=>`حاولت قراءة <code>${m[3]||m[1]||"خاصية"}</code> من قيمة هي <code>${m[2]}</code>. المشكلة ليست في <code>${m[3]||m[1]||"الخاصية"}</code> نفسها، بل في الكائن <b>الذي قبلها</b> في السلسلة.`,
  steps:["حدد السطر من مسار الاستدعاء، وانظر إلى ما قبل <code>."+"</code> مباشرة.","اطبع ذلك الكائن: لماذا هو undefined؟ هل البيانات لم تصل بعد (async)؟ هل الاسم خاطئ؟ هل المصفوفة فارغة؟","إن كان غيابه متوقعًا، استخدم <code>?.</code> و<code>??</code>.","إن لم يكن متوقعًا، أصلح المصدر بدل إخفاء العرَض."],
  ex:"const city = user?.address?.city ?? 'غير معروف';"},
 {re:/(\S+) is not a function/i,t:"استدعاء ما ليس دالة",lang:"js",

@@ -1,10 +1,11 @@
 {
   "name": "debugnile",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "sync": "cap sync android",
-    "verify": "node scripts/verify_content.js"
+    "verify": "node scripts/verify_content.js",
+    "test": "node scripts/verify_content.js && node scripts/test_protools.js"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",

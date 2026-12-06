@@ -31,7 +31,9 @@ jobs:
           java-version: '21'
 
       - name: Verify challenge content (bug fails, fix passes)
-        run: node scripts/verify_content.js
+        run: |
+          node scripts/verify_content.js
+          node scripts/test_protools.js
 
       - name: Install dependencies
         run: |
